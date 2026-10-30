@@ -208,9 +208,13 @@ function setLanguage(lang) {
   localStorage.setItem('portfolio_lang', lang);
   document.documentElement.lang = lang;
 
-  // Aktualizacja przycisków wyboru języka
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+  // Aktualizacja stanu wizualnego przełącznika języka
+  document.querySelectorAll('.lang-switcher').forEach(switcher => {
+    switcher.setAttribute('title', lang === 'pl' ? 'Switch to English / Zmień na angielski' : 'Przełącz na język polski / Switch to Polish');
+    switcher.setAttribute('aria-label', lang === 'pl' ? 'Aktualny język: Polski. Kliknij, aby zmienić na angielski' : 'Current language: English. Click to switch to Polish');
+    switcher.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
   });
 
   // Tłumaczenie elementów z data-i18n
@@ -228,15 +232,61 @@ function setLanguage(lang) {
       el.placeholder = translations[lang][key];
     }
   });
+
+  // Dynamiczna aktualizacja kafelków w galerii prac
+  document.querySelectorAll('.gallery-item[data-project-id]').forEach(item => {
+    const id = parseInt(item.getAttribute('data-project-id'), 10);
+    const p = projectsData.find(proj => proj.id === id);
+    if (p) {
+      const badge = item.querySelector('.gallery-badge');
+      const title = item.querySelector('h3');
+      const desc = item.querySelector('p');
+      if (badge && p.tag) badge.textContent = p.tag[lang];
+      if (title && p.title) title.textContent = p.title[lang];
+      if (desc && p.shortDesc) desc.textContent = p.shortDesc[lang];
+    }
+  });
+
+  // Dynamiczna aktualizacja slidera (jeśli widoczny na stronie głównej)
+  const sliderCaption = document.getElementById('sliderCaption');
+  const sliderTag = document.getElementById('sliderTag');
+  if (sliderCaption || sliderTag) {
+    const sliderImg = document.getElementById('introImage');
+    const currentSrc = sliderImg ? sliderImg.getAttribute('src') : null;
+    const currentProject = projectsData.find(p => p.image === currentSrc) || projectsData[0];
+    if (currentProject) {
+      if (sliderCaption) sliderCaption.textContent = currentProject.title[lang];
+      if (sliderTag) sliderTag.textContent = currentProject.tag[lang];
+    }
+  }
+
+  // Dynamiczna aktualizacja otwartego modala (jeśli otwarty)
+  const modal = document.getElementById('projectModal');
+  if (modal && modal.classList.contains('open')) {
+    const modalTitle = document.getElementById('modalTitle');
+    const modalTag = document.getElementById('modalTag');
+    const modalClient = document.getElementById('modalClient');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalImg = document.getElementById('modalImage');
+    const currentSrc = modalImg ? modalImg.getAttribute('src') : null;
+    const project = projectsData.find(p => p.image === currentSrc);
+    if (project) {
+      if (modalTitle) modalTitle.textContent = project.title[lang];
+      if (modalTag) modalTag.textContent = project.tag[lang];
+      if (modalClient) modalClient.textContent = project.client[lang];
+      if (modalDesc) modalDesc.textContent = project.fullDesc[lang];
+    }
+  }
 }
 
 function initLanguageSwitcher() {
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
+  document.querySelectorAll('.lang-switcher').forEach(switcher => {
+    switcher.onclick = (e) => {
       e.preventDefault();
-      const targetLang = btn.getAttribute('data-lang');
-      setLanguage(targetLang);
-    });
+      // Jedno kliknięcie w dowolne miejsce przycisku przełącza język na przeciwny
+      const nextLang = currentLang === 'pl' ? 'en' : 'pl';
+      setLanguage(nextLang);
+    };
   });
   setLanguage(currentLang);
 }
