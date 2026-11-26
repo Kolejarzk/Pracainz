@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Galeria prac | Rafał Klusek Portfolio</title>
   <meta name="description" content="Wykaz autorskich projektów graficznych: branding, UI/UX, identyfikacja wizualna i plakaty." />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
@@ -13,6 +13,12 @@
   <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.9.7"></script>
 </head>
 <body>
+
+  <!-- Interaktywny kursor autorski -->
+  <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="custom-cursor-follower" id="cursorFollower" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
 
   <!-- Nakładka kurtynowa do animacji przejść między podstronami -->
   <ul class="transition">
@@ -66,64 +72,262 @@
             </p>
           </div>
 
-          <!-- Siatka z projektami -->
+          <!-- Pasek filtrów kategorii projektów z licznikami -->
+          <div class="gallery-filters" role="tablist" aria-label="Filtrowanie projektów">
+            <button type="button" class="filter-btn active" data-filter="all">
+              <span data-i18n="filter_all">Wszystkie</span>
+              <span class="filter-count">6</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="branding">
+              <span data-i18n="filter_branding">Branding &amp; Druk</span>
+              <span class="filter-count">2</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="uiux">
+              <span data-i18n="filter_uiux">UI/UX Design</span>
+              <span class="filter-count">2</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="illustration">
+              <span data-i18n="filter_illustration">Ilustracja &amp; Plakat</span>
+              <span class="filter-count">2</span>
+            </button>
+          </div>
+
+          <!-- Siatka z projektami (Editorial Bento Grid – 6 realizacji autorskich) -->
           <div class="gallery-grid">
-            <!-- Projekt 1 -->
-            <article class="gallery-item" data-project-id="1">
+            <!-- Projekt 1 (Wyróżniony w widoku „Wszystkie”) -->
+            <article class="gallery-item is-featured" data-project-id="1" data-category="branding">
               <div class="gallery-thumb-wrap">
-                <img src="images/projekt1.jpg" alt="Projekt 1 - Identyfikacja wizualna" loading="lazy">
+                <div class="gallery-thumb-meta">
+                  <span class="gallery-index">01</span>
+                  <span class="gallery-year">2025</span>
+                </div>
+                <img src="images/projekt1.jpg" alt="Projekt 1 - Identyfikacja wizualna marki rzemieślniczej" loading="lazy">
               </div>
               <div class="gallery-info">
-                <span class="gallery-badge">Branding & Druk</span>
-                <h3>Identyfikacja wizualna marki</h3>
+                <div class="gallery-badges-row">
+                  <span class="gallery-badge">Branding &amp; Druk</span>
+                  <span class="gallery-featured-pill" data-i18n="gallery_featured_label">Wyróżniony projekt</span>
+                </div>
+                <h3>Identyfikacja wizualna marki rzemieślniczej</h3>
                 <p>Kompleksowy projekt identyfikacji wizualnej: logo, księga znaku, typografia oraz materiały drukowane.</p>
-                <div class="gallery-action" data-i18n="gallery_action">Zobacz szczegóły &rarr;</div>
+                <div class="gallery-footer">
+                  <div class="gallery-card-tools">
+                    <span>Illustrator</span>
+                    <span>InDesign</span>
+                    <span>Photoshop</span>
+                  </div>
+                  <div class="gallery-action">
+                    <span data-i18n="gallery_action_text">Case Study</span>
+                    <span class="gallery-arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </div>
               </div>
             </article>
 
             <!-- Projekt 2 -->
-            <article class="gallery-item" data-project-id="2">
+            <article class="gallery-item" data-project-id="2" data-category="uiux">
               <div class="gallery-thumb-wrap">
-                <img src="images/projekt2.png" alt="Projekt 2 - UI/UX Aplikacja mobilna" loading="lazy">
+                <div class="gallery-thumb-meta">
+                  <span class="gallery-index">02</span>
+                  <span class="gallery-year">2025</span>
+                </div>
+                <img src="images/projekt2.jpg" alt="Projekt 2 - UI/UX Aplikacja mobilna TaskFlow" loading="lazy">
               </div>
               <div class="gallery-info">
-                <span class="gallery-badge">UI/UX Design</span>
-                <h3>Aplikacja mobilna TaskFlow</h3>
+                <div class="gallery-badges-row">
+                  <span class="gallery-badge">UI/UX Design</span>
+                </div>
+                <h3>Interfejs aplikacji mobilnej TaskFlow</h3>
                 <p>Projekt interfejsu aplikacji do zarządzania zadaniami z naciskiem na prostotę i dostępność WCAG.</p>
-                <div class="gallery-action" data-i18n="gallery_action">Zobacz szczegóły &rarr;</div>
+                <div class="gallery-footer">
+                  <div class="gallery-card-tools">
+                    <span>Figma</span>
+                    <span>Design System</span>
+                  </div>
+                  <div class="gallery-action">
+                    <span data-i18n="gallery_action_text">Case Study</span>
+                    <span class="gallery-arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </div>
               </div>
             </article>
 
             <!-- Projekt 3 -->
-            <article class="gallery-item" data-project-id="3">
+            <article class="gallery-item" data-project-id="3" data-category="illustration">
               <div class="gallery-thumb-wrap">
-                <img src="images/projekt3.jpg" alt="Projekt 3 - Plakat i ilustracja cyfrowa" loading="lazy">
+                <div class="gallery-thumb-meta">
+                  <span class="gallery-index">03</span>
+                  <span class="gallery-year">2024</span>
+                </div>
+                <img src="images/projekt3.jpg" alt="Projekt 3 - Seria plakatów i ilustracji kulturalnych" loading="lazy">
               </div>
               <div class="gallery-info">
-                <span class="gallery-badge">Ilustracja & Plakat</span>
-                <h3>Plakat festiwalowy & Digital Art</h3>
+                <div class="gallery-badges-row">
+                  <span class="gallery-badge">Ilustracja &amp; Plakat</span>
+                </div>
+                <h3>Seria plakatów i ilustracji kulturalnych</h3>
                 <p>Seria plakatów łączących digital painting z nowoczesną typografią geometryczną.</p>
-                <div class="gallery-action" data-i18n="gallery_action">Zobacz szczegóły &rarr;</div>
+                <div class="gallery-footer">
+                  <div class="gallery-card-tools">
+                    <span>Photoshop</span>
+                    <span>Illustrator</span>
+                  </div>
+                  <div class="gallery-action">
+                    <span data-i18n="gallery_action_text">Case Study</span>
+                    <span class="gallery-arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Projekt 4 -->
+            <article class="gallery-item" data-project-id="4" data-category="branding">
+              <div class="gallery-thumb-wrap">
+                <div class="gallery-thumb-meta">
+                  <span class="gallery-index">04</span>
+                  <span class="gallery-year">2025</span>
+                </div>
+                <img src="images/projekt4.jpg" alt="Projekt 4 - Branding i opakowania kawiarni Aura" loading="lazy">
+              </div>
+              <div class="gallery-info">
+                <div class="gallery-badges-row">
+                  <span class="gallery-badge">Branding &amp; Druk</span>
+                </div>
+                <h3>Branding i opakowania kawiarni specialty Aura</h3>
+                <p>Projekt spójnego systemu wizualnego oraz serii opakowań kaw specialty z recyklingowalnych materiałów.</p>
+                <div class="gallery-footer">
+                  <div class="gallery-card-tools">
+                    <span>Illustrator</span>
+                    <span>Dimension</span>
+                  </div>
+                  <div class="gallery-action">
+                    <span data-i18n="gallery_action_text">Case Study</span>
+                    <span class="gallery-arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Projekt 5 -->
+            <article class="gallery-item" data-project-id="5" data-category="uiux">
+              <div class="gallery-thumb-wrap">
+                <div class="gallery-thumb-meta">
+                  <span class="gallery-index">05</span>
+                  <span class="gallery-year">2025</span>
+                </div>
+                <img src="images/projekt5.jpg" alt="Projekt 5 - Platforma e-learningowa EduSphere" loading="lazy">
+              </div>
+              <div class="gallery-info">
+                <div class="gallery-badges-row">
+                  <span class="gallery-badge">UI/UX Design</span>
+                </div>
+                <h3>Platforma e-learningowa EduSphere</h3>
+                <p>Projekt responsywnego interfejsu panelu edukacyjnego dla studentów i wykładowców z systemem analitycznym.</p>
+                <div class="gallery-footer">
+                  <div class="gallery-card-tools">
+                    <span>Figma</span>
+                    <span>Prototyping</span>
+                  </div>
+                  <div class="gallery-action">
+                    <span data-i18n="gallery_action_text">Case Study</span>
+                    <span class="gallery-arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Projekt 6 -->
+            <article class="gallery-item" data-project-id="6" data-category="illustration">
+              <div class="gallery-thumb-wrap">
+                <div class="gallery-thumb-meta">
+                  <span class="gallery-index">06</span>
+                  <span class="gallery-year">2024</span>
+                </div>
+                <img src="images/projekt6.jpg" alt="Projekt 6 - Plakaty festiwalu filmowego Kinematograf" loading="lazy">
+              </div>
+              <div class="gallery-info">
+                <div class="gallery-badges-row">
+                  <span class="gallery-badge">Ilustracja &amp; Plakat</span>
+                </div>
+                <h3>Festiwal filmowy Kinematograf</h3>
+                <p>Cykl eksperymentalnych plakatów z autorskimi wektorowymi ilustracjami i typografią kinową.</p>
+                <div class="gallery-footer">
+                  <div class="gallery-card-tools">
+                    <span>Illustrator</span>
+                    <span>Procreate</span>
+                  </div>
+                  <div class="gallery-action">
+                    <span data-i18n="gallery_action_text">Case Study</span>
+                    <span class="gallery-arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </div>
               </div>
             </article>
           </div>
         </section>
 
-        <!-- Okno modalne szczegółów projektu umieszczone WEWNĄTRZ kontenera Barba -->
+        <!-- Okno modalne Case Study projektu umieszczone WEWNĄTRZ kontenera Barba -->
         <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true">
           <div class="modal-box">
             <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Zamknij okno">&times;</button>
+
             <div class="modal-img-wrap">
+              <div class="modal-img-badge" id="modalCounterBadge">01 / 06 &middot; 2025</div>
               <img id="modalImage" src="images/projekt1.jpg" alt="Szczegóły projektu">
             </div>
-            <div class="modal-body">
+
+            <div class="modal-body" id="modalBodyContent">
               <span class="gallery-badge" id="modalTag">Kategoria</span>
               <h2 class="modal-title" id="modalTitle">Tytuł projektu</h2>
+
               <div class="modal-meta">
-                <div><strong data-i18n="modal_client_label">Klient / Typ:</strong> <span id="modalClient">Projekt autorski</span></div>
-                <div><strong data-i18n="modal_tools_label">Narzędzia:</strong> <span id="modalTools">Adobe Creative Suite</span></div>
+                <div class="modal-meta-item">
+                  <span class="modal-meta-label" data-i18n="modal_client_label">Klient / Typ</span>
+                  <span class="modal-meta-val" id="modalClient">Projekt autorski</span>
+                </div>
+                <div class="modal-meta-item">
+                  <span class="modal-meta-label" data-i18n="modal_year_label">Rok realizacji</span>
+                  <span class="modal-meta-val" id="modalYear">2025</span>
+                </div>
+                <div class="modal-meta-item modal-meta-tools">
+                  <span class="modal-meta-label" data-i18n="modal_tools_label">Użyte narzędzia</span>
+                  <div class="modal-tools-pills" id="modalTools"></div>
+                </div>
               </div>
-              <p class="modal-desc" id="modalDesc">Pełny opis projektu...</p>
+
+              <!-- Dwu-kolumnowe Case Study: Wyzwanie + Rozwiązanie -->
+              <div class="modal-case-grid">
+                <div class="modal-case-block">
+                  <h3 data-i18n="modal_challenge_label">Cel i wyzwanie</h3>
+                  <p id="modalChallenge">Opis wyzwania projektowego...</p>
+                </div>
+                <div class="modal-case-block">
+                  <h3 data-i18n="modal_solution_label">Rozwiązanie i zakres</h3>
+                  <p id="modalSolution">Opis wdrożonego rozwiązania...</p>
+                </div>
+              </div>
+
+              <!-- Próbnik palety barw projektu -->
+              <div class="modal-palette-section">
+                <div class="modal-palette-header">
+                  <span class="modal-meta-label" data-i18n="modal_palette_label">Paleta barw projektu</span>
+                  <span class="modal-palette-hint" data-i18n="modal_palette_hint">Kliknij kolor, aby skopiować HEX</span>
+                </div>
+                <div class="modal-palette-swatches" id="modalPalette"></div>
+              </div>
+
+              <!-- Dolna nawigacja między projektami -->
+              <div class="modal-nav">
+                <button type="button" class="modal-nav-btn" id="modalPrevBtn">
+                  <span aria-hidden="true">&larr;</span>
+                  <span data-i18n="modal_prev_btn">Poprzedni projekt</span>
+                </button>
+                <span class="modal-nav-pos" id="modalNavPos">1 / 6</span>
+                <button type="button" class="modal-nav-btn" id="modalNextBtn">
+                  <span data-i18n="modal_next_btn">Następny projekt</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -138,6 +342,6 @@
 
   <!-- Biblioteki i skrypty JS -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
