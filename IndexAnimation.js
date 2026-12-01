@@ -11,34 +11,46 @@ function runIndexAnimations() {
 
   if (!introText || !introImage) return;
 
+  const targets = ['.hero-status-pill', '.intro-text', '.intro-subtitle', '.intro-cta', '.hero-highlights', '.intro-image'];
+
   // Zatrzymujemy jakiekolwiek trwające animacje na tych elementach
-  gsap.killTweensOf(['.intro-text', '.intro-subtitle', '.intro-cta', '.intro-image']);
+  gsap.killTweensOf(targets);
 
   // Resetujemy style do bezpiecznego stanu bazowego przed animacją
-  gsap.set(['.intro-text', '.intro-subtitle', '.intro-cta', '.intro-image'], {
+  gsap.set(targets, {
     clearProps: 'all'
   });
 
-  const tl = gsap.timeline({ defaults: { duration: 0.6, ease: "power2.out" } });
+  const tl = gsap.timeline({ defaults: { duration: 0.62, ease: "power2.out" } });
 
   tl.fromTo(introText,
-    { x: -30, opacity: 0 },
+    { x: -28, opacity: 0 },
     { x: 0, opacity: 1 }
   )
-  .fromTo('.intro-subtitle',
-    { y: 15, opacity: 0 },
+  .fromTo('.hero-status-pill',
+    { y: -10, opacity: 0 },
     { y: 0, opacity: 1 },
-    "-=0.3"
+    "-=0.45"
+  )
+  .fromTo('.intro-subtitle',
+    { y: 14, opacity: 0 },
+    { y: 0, opacity: 1 },
+    "-=0.4"
   )
   .fromTo('.intro-cta',
-    { y: 15, opacity: 0 },
+    { y: 14, opacity: 0 },
     { y: 0, opacity: 1 },
-    "-=0.25"
+    "-=0.35"
+  )
+  .fromTo('.hero-highlights',
+    { y: 12, opacity: 0 },
+    { y: 0, opacity: 1 },
+    "-=0.35"
   )
   .fromTo(introImage,
-    { x: 30, opacity: 0, scale: 0.96 },
+    { x: 28, opacity: 0, scale: 0.96 },
     { x: 0, opacity: 1, scale: 1 },
-    "-=0.4"
+    "-=0.5"
   );
 }
 

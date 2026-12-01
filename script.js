@@ -18,11 +18,15 @@ const translations = {
     nav_contact: "Formularz kontaktowy",
     nav_about: "O mnie",
 
+    hero_status: "Otwarty na współpracę i nowe projekty",
     hero_title: "Hej, mam na imię <span>Rafał</span>",
     hero_sub: "Grafik komputerowy & Web Designer",
     hero_desc: "Projektuję nowoczesne identyfikacje wizualne, grafikę użytkową oraz intuicyjne interfejsy cyfrowe. Łączę zmysł estetyczny z wiedzą z zakresu technologii internetowych, tworząc projekty, które realizują cele biznesowe.",
     hero_btn_gallery: "Zobacz galerię prac",
     hero_btn_contact: "Skontaktuj się",
+    hero_spec_1: "Branding &amp; DTP",
+    hero_spec_2: "UI/UX Design",
+    hero_spec_3: "Ilustracja &amp; Motion",
 
     slider_badge: "Projekt wyróżniony",
 
@@ -38,20 +42,54 @@ const translations = {
 
     contact_title: "Formularz <span>kontaktowy</span>",
     contact_desc: "Masz pytania dotyczące moich prac, chcesz nawiązać współpracę lub zapytać o wycenę projektu? Wypełnij formularz – odpowiem najszybciej jak to możliwe.",
+    contact_panel_status: "Dostępny do nowych zleceń",
+    contact_panel_title: "Porozmawiajmy o Twoim <span>projekcie</span>",
+    contact_panel_sub: "Wolisz bezpośredni kontakt mailowy? Skopiuj adres jednym kliknięciem lub napisz do mnie przez wybrane medium społecznościowe.",
+    contact_email_box_label: "Bezpośredni e-mail",
+    contact_copy_btn: "Kopiuj",
+    contact_loc_label: "Lokalizacja i tryb pracy",
+    contact_loc_val: "Radom, Polska &middot; Praca zdalna (PL / UE)",
+    contact_time_label: "Czas odpowiedzi",
+    contact_time_val: "Zazwyczaj do 24 godzin (pn–pt)",
+    toast_email_copied: "Skopiowano adres e-mail:",
+
+    form_topic_label: "Czego dotyczy zapytanie?",
+    topic_branding: "Branding &amp; Logo",
+    topic_uiux: "UI/UX Design",
+    topic_dtp: "Skład DTP &amp; Druk",
+    topic_illustration: "Plakat &amp; Ilustracja",
+    topic_other: "Inne zapytanie",
+
     form_name_label: "Imię i nazwisko",
     form_name_ph: "np. Jan Kowalski",
     form_email_label: "Adres e-mail",
     form_email_ph: "twoj@email.pl",
     form_phone_label: "Numer telefonu",
     form_phone_ph: "+48 000 000 000",
-    form_subject_label: "Temat wiadomości",
-    form_subject_ph: "np. Projekt logo i identyfikacji",
+    form_subject_label: "Nazwa marki / Temat",
+    form_subject_ph: "np. Rebranding kawiarni",
     form_msg_label: "Treść wiadomości",
-    form_msg_ph: "Wpisz treść wiadomości...",
+    form_msg_ph: "Opisz krótko swój projekt, termin lub oczekiwania...",
+    form_consent: "Wyrażam zgodę na przetwarzanie podanych danych osobowych w celu odpowiedzi na przesłane zapytanie kontaktowe (zgodnie z RODO).",
+    err_name: "Podaj imię i nazwisko (min. 2 znaki).",
+    err_email: "Podaj poprawny adres e-mail.",
+    err_message: "Wpisz treść wiadomości (min. 10 znaków).",
+    err_consent: "Zaznacz zgodę, aby wysłać wiadomość.",
     form_submit: "Wyślij wiadomość",
     form_sending: "Wysyłanie...",
     form_success: "Dziękuję za wiadomość! Odpowiem najszybciej jak to możliwe.",
-    form_error: "Proszę poprawnie wypełnić wszystkie wymagane pola.",
+    form_error: "Sprawdź podświetlone pola formularza.",
+    form_send_error: "Wystąpił błąd podczas wysyłania. Spróbuj ponownie lub napisz bezpośrednio na e-mail.",
+
+    faq_title: "Najczęściej zadawane <span>pytania</span>",
+    faq_q1: "Jak przebiega proces współpracy nad projektem?",
+    faq_a1: "Współpracę zaczynamy od krótkiego briefu i określenia celów wizerunkowych marki. Następnie przygotowuję wstępne koncepcje kierunku wizualnego, dopracowuję wybrany wariant w oparciu o Twoje uwagi i przekazuję komplet uporządkowanych plików produkcyjnych.",
+    faq_q2: "W jakich formatach otrzymam gotowe pliki końcowe?",
+    faq_a2: "W przypadku identyfikacji wizualnej i druku przekazuję pełny pakiet wektorowy oraz rastrowy (AI, EPS, PDF drukarski CMYK ze spadami, SVG oraz PNG/JPG). Projekty interfejsów UI/UX dostarczam jako uporządkowane pliki źródłowe Figma z biblioteką komponentów.",
+    faq_q3: "Ile czasu zajmuje realizacja identyfikacji lub projektu UI?",
+    faq_a3: "Pojedyncze materiały graficzne, plakaty lub druki akcydensowe powstają zazwyczaj w 3–5 dni roboczych. Kompleksowa identyfikacja wizualna z księgą znaku lub projekt aplikacji zajmuje średnio od 2 do 4 tygodni, w zależności od zakresu prac.",
+    faq_q4: "Czy wycena projektu jest bezpłatna i niezobowiązująca?",
+    faq_a4: "Tak — po krótkim opisaniu zakresu zlecenia w formularzu przygotowuję bezpłatną, przejrzystą wycenę wraz z proponowanym harmonogramem etapów przed rozpoczęciem prac projektowych.",
 
     about_title: "Kim <span>jestem</span>",
     about_p1: "Cześć! Nazywam się Rafał Klusek i jestem pasjonatem grafiki komputerowej oraz projektowania interfejsów użytkownika. Studiuję informatykę na Uniwersytecie Radomskim, co pozwala mi łączyć wrażliwość estetyczną ze zrozumieniem nowoczesnych technologii webowych.",
@@ -117,11 +155,15 @@ const translations = {
     nav_contact: "Contact",
     nav_about: "About Me",
 
+    hero_status: "Available for freelance &amp; new projects",
     hero_title: "Hi, I'm <span>Rafał</span>",
     hero_sub: "Graphic Designer & Web Designer",
     hero_desc: "I design modern visual identities, graphic collaterals, and intuitive digital interfaces. I combine aesthetic sensibility with computer science knowledge to deliver effective design solutions.",
     hero_btn_gallery: "View Portfolio",
     hero_btn_contact: "Get in Touch",
+    hero_spec_1: "Branding &amp; Print",
+    hero_spec_2: "UI/UX Design",
+    hero_spec_3: "Illustration &amp; Motion",
 
     slider_badge: "Featured Project",
 
@@ -137,20 +179,54 @@ const translations = {
 
     contact_title: "Contact <span>Form</span>",
     contact_desc: "Have an inquiry, want to discuss a project or start collaboration? Fill out the form below and I will get back to you as soon as possible.",
+    contact_panel_status: "Available for new projects",
+    contact_panel_title: "Let's discuss your <span>project</span>",
+    contact_panel_sub: "Prefer direct email? Copy my address with one click or reach out through any of my social profiles below.",
+    contact_email_box_label: "Direct Email",
+    contact_copy_btn: "Copy",
+    contact_loc_label: "Location &amp; Work Mode",
+    contact_loc_val: "Radom, Poland &middot; Remote collaboration (EU / Worldwide)",
+    contact_time_label: "Response Time",
+    contact_time_val: "Usually within 24 hours (Mon–Fri)",
+    toast_email_copied: "Copied email address:",
+
+    form_topic_label: "What does your inquiry concern?",
+    topic_branding: "Branding &amp; Logo",
+    topic_uiux: "UI/UX Design",
+    topic_dtp: "DTP &amp; Print",
+    topic_illustration: "Poster &amp; Illustration",
+    topic_other: "Other Inquiry",
+
     form_name_label: "Full Name",
     form_name_ph: "e.g. John Doe",
     form_email_label: "Email Address",
     form_email_ph: "your@email.com",
     form_phone_label: "Phone Number",
     form_phone_ph: "+48 000 000 000",
-    form_subject_label: "Subject",
-    form_subject_ph: "e.g. Logo & Branding project",
+    form_subject_label: "Brand Name / Subject",
+    form_subject_ph: "e.g. Coffee shop rebranding",
     form_msg_label: "Message",
-    form_msg_ph: "Write your message here...",
+    form_msg_ph: "Briefly describe your project, timeline, or expectations...",
+    form_consent: "I consent to the processing of my personal data for the purpose of responding to this contact inquiry (GDPR compliant).",
+    err_name: "Please enter your name (at least 2 characters).",
+    err_email: "Please enter a valid email address.",
+    err_message: "Please write a message (at least 10 characters).",
+    err_consent: "Please accept the consent checkbox to send your message.",
     form_submit: "Send Message",
     form_sending: "Sending...",
     form_success: "Thank you for reaching out! I will reply as soon as possible.",
-    form_error: "Please fill in all required fields correctly.",
+    form_error: "Please check the highlighted form fields.",
+    form_send_error: "Could not send message. Please try again or email me directly.",
+
+    faq_title: "Frequently Asked <span>Questions</span>",
+    faq_q1: "How does the design collaboration process work?",
+    faq_a1: "We start with a concise creative brief to define your goals and target audience. Next, I present initial visual directions, refine your chosen concept through structured feedback, and deliver a complete, organized package of production-ready files.",
+    faq_q2: "What file formats will I receive upon completion?",
+    faq_a2: "For branding and print, you receive a complete vector and raster package (AI, EPS, print-ready CMYK PDF with bleeds, SVG, and PNG/JPG). UI/UX deliverables are handed over as structured Figma files with reusable component libraries.",
+    faq_q3: "How long does a branding or UI project typically take?",
+    faq_a3: "Single posters or print collaterals usually take 3–5 business days. A comprehensive visual identity with a brand book or a full UI/UX interface typically takes 2 to 4 weeks depending on project scope.",
+    faq_q4: "Is the project quote free and non-binding?",
+    faq_a4: "Yes — once you share a brief outline of your needs in the form above, I prepare a free, transparent cost estimate and timeline proposal before any work begins.",
 
     about_title: "Who <span>I Am</span>",
     about_p1: "Hi! My name is Rafał Klusek. I am a passionate graphic designer and UI/UX enthusiast. Studying computer science at University of Radom allows me to bridge visual creativity with solid technical web development knowledge.",
@@ -503,13 +579,15 @@ function setLanguage(lang) {
   // Dynamiczna aktualizacja slidera (jeśli widoczny na stronie głównej)
   const sliderCaption = document.getElementById('sliderCaption');
   const sliderTag = document.getElementById('sliderTag');
-  if (sliderCaption || sliderTag) {
+  const sliderYear = document.getElementById('sliderYear');
+  if (sliderCaption || sliderTag || sliderYear) {
     const sliderImg = document.getElementById('introImage');
     const currentSrc = sliderImg ? sliderImg.getAttribute('src') : null;
     const currentProject = projectsData.find(p => p.image === currentSrc) || projectsData[0];
     if (currentProject) {
       if (sliderCaption) sliderCaption.textContent = currentProject.title[lang];
       if (sliderTag) sliderTag.textContent = currentProject.tag[lang];
+      if (sliderYear) sliderYear.innerHTML = `${currentProject.year} &middot; ${currentProject.client[lang]}`;
     }
   }
 
@@ -583,57 +661,126 @@ function updateActiveNavLink(namespace) {
 }
 
 /* ==========================================================================
-   SLIDER (STRONA GŁÓWNA)
+   SLIDER (STRONA GŁÓWNA - PASEK POSTĘPU, PAUZA NA HOVER, KROPKI)
    ========================================================================== */
-function initSlider() {
+let sliderTween = null;
+
+function stopSliderTimers() {
   if (sliderInterval) {
     clearInterval(sliderInterval);
     sliderInterval = null;
   }
+  if (sliderTween) {
+    sliderTween.kill();
+    sliderTween = null;
+  }
+}
 
+function initSlider() {
+  stopSliderTimers();
+
+  const showcase = document.getElementById('sliderShowcase');
   const sliderImg = document.getElementById('introImage');
   const sliderCaption = document.getElementById('sliderCaption');
   const sliderTag = document.getElementById('sliderTag');
+  const sliderCounter = document.getElementById('sliderCounter');
+  const sliderYear = document.getElementById('sliderYear');
+  const progressBar = document.getElementById('sliderProgressBar');
+  const dots = document.querySelectorAll('.slider-dot');
   if (!sliderImg) return;
 
   let currentIndex = 0;
+  let isHovered = false;
+  const SLIDE_DURATION = 4; // sekundy
 
-  function updateSlide(index, isInitial = false) {
+  function applySlideMeta(project, index) {
+    const totalStr = String(projectsData.length).padStart(2, '0');
+    if (sliderCaption) sliderCaption.textContent = project.title[currentLang];
+    if (sliderTag) sliderTag.textContent = project.tag[currentLang];
+    if (sliderCounter) sliderCounter.textContent = `${project.indexLabel} / ${totalStr}`;
+    if (sliderYear) sliderYear.innerHTML = `${project.year} &middot; ${project.client[currentLang]}`;
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === index);
+    });
+  }
+
+  function startProgressCycle() {
+    stopSliderTimers();
+
+    if (typeof gsap !== 'undefined' && progressBar) {
+      gsap.set(progressBar, { scaleX: 0 });
+      sliderTween = gsap.to(progressBar, {
+        scaleX: 1,
+        duration: SLIDE_DURATION,
+        ease: "none",
+        onComplete: () => {
+          goToSlide((currentIndex + 1) % projectsData.length);
+        }
+      });
+      if (isHovered) {
+        sliderTween.pause();
+      }
+    } else {
+      sliderInterval = setInterval(() => {
+        if (!isHovered) {
+          goToSlide((currentIndex + 1) % projectsData.length);
+        }
+      }, SLIDE_DURATION * 1000);
+    }
+  }
+
+  function goToSlide(index, isInitial = false) {
     const project = projectsData[index];
     if (!project) return;
+    currentIndex = index;
 
     if (isInitial) {
       sliderImg.src = project.image;
+      sliderImg.alt = project.title[currentLang];
       sliderImg.style.opacity = '1';
-      if (sliderCaption) {
-        sliderCaption.textContent = project.title[currentLang];
-      }
-      if (sliderTag) {
-        sliderTag.textContent = project.tag[currentLang];
-      }
+      applySlideMeta(project, index);
+      startProgressCycle();
       return;
+    }
+
+    stopSliderTimers();
+    if (progressBar && typeof gsap !== 'undefined') {
+      gsap.set(progressBar, { scaleX: 0 });
     }
 
     sliderImg.style.opacity = '0';
     setTimeout(() => {
       sliderImg.src = project.image;
-      if (sliderCaption) {
-        sliderCaption.textContent = project.title[currentLang];
-      }
-      if (sliderTag) {
-        sliderTag.textContent = project.tag[currentLang];
-      }
+      sliderImg.alt = project.title[currentLang];
+      applySlideMeta(project, index);
       sliderImg.style.opacity = '1';
-    }, 250);
+      startProgressCycle();
+    }, 220);
+  }
+
+  dots.forEach(dot => {
+    dot.onclick = (e) => {
+      e.preventDefault();
+      const targetIdx = parseInt(dot.getAttribute('data-slide'), 10);
+      if (!Number.isNaN(targetIdx) && targetIdx !== currentIndex) {
+        goToSlide(targetIdx);
+      }
+    };
+  });
+
+  if (showcase) {
+    showcase.onmouseenter = () => {
+      isHovered = true;
+      if (sliderTween) sliderTween.pause();
+    };
+    showcase.onmouseleave = () => {
+      isHovered = false;
+      if (sliderTween) sliderTween.play();
+    };
   }
 
   // Pierwsze ustawienie - natychmiastowe bez ściemniania
-  updateSlide(0, true);
-
-  sliderInterval = setInterval(() => {
-    currentIndex = (currentIndex + 1) % projectsData.length;
-    updateSlide(currentIndex);
-  }, 4000);
+  goToSlide(0, true);
 }
 
 /* ==========================================================================
@@ -1117,7 +1264,8 @@ function initCustomCursor() {
     }
   });
 
-  const interactiveSelector = 'a, button, .filter-btn, .lang-switcher, .hamburger, .social-link, .modal-close, .modal-nav-btn, .modal-swatch, .cv-button';
+  const interactiveSelector = 'a, button, .filter-btn, .lang-switcher, .hamburger, .social-link, .modal-close, .modal-nav-btn, .modal-swatch, .cv-button, .topic-pill, .copy-email-btn, .consent-label, .faq-trigger';
+  const textInputSelector = 'input:not([type="checkbox"]):not([type="radio"]), textarea';
 
   // Reakcja na interaktywne elementy (delegacja zdarzeń na document)
   document.addEventListener('mouseover', (e) => {
@@ -1132,7 +1280,7 @@ function initCustomCursor() {
       if (cursorLabel) {
         cursorLabel.textContent = currentLang === 'en' ? 'VIEW' : 'ZOBACZ';
       }
-    } else if (target.closest('input, textarea')) {
+    } else if (target.closest(textInputSelector)) {
       follower.classList.remove('cursor-hover', 'cursor-view');
       dot.classList.remove('cursor-hover');
       follower.classList.add('cursor-text');
@@ -1154,7 +1302,7 @@ function initCustomCursor() {
       follower.classList.remove('cursor-view');
       dot.style.opacity = '1';
       if (cursorLabel) cursorLabel.textContent = '';
-    } else if (target.closest('input, textarea') && (!related || !related.closest('input, textarea'))) {
+    } else if (target.closest(textInputSelector) && (!related || !related.closest(textInputSelector))) {
       follower.classList.remove('cursor-text');
       dot.style.opacity = '1';
     } else if (target.closest(interactiveSelector) && (!related || !related.closest(interactiveSelector))) {
@@ -1223,36 +1371,262 @@ function showToast(message, isError = false) {
   }, 4000);
 }
 
+function prepareContactInitialState() {
+  if (typeof gsap === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const infoPanel = document.querySelector('.contact-info-panel');
+  const formCard = document.querySelector('.contact-card');
+  const faqItems = document.querySelectorAll('.faq-item');
+  const targets = [infoPanel, formCard, ...faqItems].filter(Boolean);
+  if (!targets.length) return;
+
+  gsap.killTweensOf(targets);
+  if (infoPanel) gsap.set(infoPanel, { opacity: 0, x: -24 });
+  if (formCard) gsap.set(formCard, { opacity: 0, x: 24 });
+  if (faqItems.length) gsap.set(faqItems, { opacity: 0, y: 20 });
+}
+
+function initContactAnimations() {
+  if (typeof gsap === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const infoPanel = document.querySelector('.contact-info-panel');
+  const formCard = document.querySelector('.contact-card');
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  if (infoPanel) {
+    gsap.to(infoPanel, {
+      opacity: 1,
+      x: 0,
+      duration: 0.55,
+      ease: "power3.out",
+      clearProps: "transform"
+    });
+  }
+
+  if (formCard) {
+    gsap.to(formCard, {
+      opacity: 1,
+      x: 0,
+      duration: 0.55,
+      delay: 0.08,
+      ease: "power3.out",
+      clearProps: "transform"
+    });
+  }
+
+  if (faqItems.length) {
+    gsap.to(faqItems, {
+      opacity: 1,
+      y: 0,
+      duration: 0.48,
+      stagger: 0.08,
+      delay: 0.18,
+      ease: "power2.out",
+      clearProps: "transform"
+    });
+  }
+}
+
 function initContactForm() {
+  // 1. Kopiowanie adresu e-mail jednym kliknięciem
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  if (copyEmailBtn) {
+    copyEmailBtn.onclick = () => {
+      const email = copyEmailBtn.getAttribute('data-email') || 'kontakt@rafalklusek.pl';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      }
+      showToast(`${translations[currentLang].toast_email_copied} ${email}`, false);
+    };
+  }
+
+  // 2. Interaktywne pigułki wyboru rodzaju projektu
+  const topicPills = document.querySelectorAll('.topic-pill');
+  const projectTypeInput = document.getElementById('projectTypeInput');
+
+  function syncSelectedTopics() {
+    const activeLabels = Array.from(topicPills)
+      .filter(p => p.classList.contains('active'))
+      .map(p => p.textContent.trim())
+      .filter(Boolean);
+    const value = activeLabels.length
+      ? activeLabels.join(', ')
+      : (currentLang === 'pl' ? 'Ogólne zapytanie' : 'General inquiry');
+    if (projectTypeInput) projectTypeInput.value = value;
+    return value;
+  }
+
+  topicPills.forEach(pill => {
+    pill.onclick = () => {
+      pill.classList.toggle('active');
+      syncSelectedTopics();
+    };
+  });
+  syncSelectedTopics();
+
+  // 3. Rozwijany akordeon FAQ pod formularzem
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    const trigger = item.querySelector('.faq-trigger');
+    if (!trigger) return;
+    trigger.onclick = () => {
+      const isOpen = item.classList.contains('open');
+      faqItems.forEach(other => {
+        other.classList.remove('open');
+        const otherBtn = other.querySelector('.faq-trigger');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    };
+  });
+
+  // 4. Obsługa formularza, licznika znaków i walidacji inline
   const form = document.querySelector('.contact-form');
   if (!form) return;
 
-  form.onsubmit = (e) => {
+  const nameInput = form.querySelector('#name');
+  const emailInput = form.querySelector('#email');
+  const msgInput = form.querySelector('#message');
+  const consentInput = form.querySelector('#rodoConsent');
+  const charCounter = document.getElementById('charCounter');
+  const submitBtn = form.querySelector('.btn-submit');
+  const submitBtnText = form.querySelector('.btn-submit-text');
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function updateCharCounter() {
+    if (!msgInput || !charCounter) return;
+    const len = msgInput.value.length;
+    const max = parseInt(msgInput.getAttribute('maxlength') || '500', 10);
+    charCounter.textContent = `${len} / ${max}`;
+    charCounter.classList.toggle('near-limit', len >= max * 0.84 && len < max);
+    charCounter.classList.toggle('at-limit', len >= max);
+  }
+
+  function setFieldState(groupEl, isValid) {
+    if (!groupEl) return isValid;
+    groupEl.classList.toggle('has-error', !isValid);
+    groupEl.classList.toggle('is-valid', isValid);
+    return isValid;
+  }
+
+  function validateName() {
+    const ok = Boolean(nameInput && nameInput.value.trim().length >= 2);
+    return setFieldState(document.getElementById('groupName'), ok);
+  }
+
+  function validateEmail() {
+    const val = emailInput ? emailInput.value.trim() : '';
+    const ok = emailRegex.test(val);
+    return setFieldState(document.getElementById('groupEmail'), ok);
+  }
+
+  function validateMessage() {
+    const ok = Boolean(msgInput && msgInput.value.trim().length >= 10);
+    return setFieldState(document.getElementById('groupMessage'), ok);
+  }
+
+  function validateConsent() {
+    const ok = Boolean(consentInput && consentInput.checked);
+    const group = document.getElementById('groupConsent');
+    if (group) group.classList.toggle('has-error', !ok);
+    return ok;
+  }
+
+  if (nameInput) {
+    nameInput.onblur = validateName;
+    nameInput.oninput = () => {
+      if (document.getElementById('groupName')?.classList.contains('has-error') || nameInput.value.trim().length >= 2) {
+        validateName();
+      }
+    };
+  }
+
+  if (emailInput) {
+    emailInput.onblur = validateEmail;
+    emailInput.oninput = () => {
+      if (document.getElementById('groupEmail')?.classList.contains('has-error') || emailRegex.test(emailInput.value.trim())) {
+        validateEmail();
+      }
+    };
+  }
+
+  if (msgInput) {
+    msgInput.onblur = validateMessage;
+    msgInput.oninput = () => {
+      updateCharCounter();
+      if (document.getElementById('groupMessage')?.classList.contains('has-error') || msgInput.value.trim().length >= 10) {
+        validateMessage();
+      }
+    };
+    updateCharCounter();
+  }
+
+  if (consentInput) {
+    consentInput.onchange = validateConsent;
+  }
+
+  form.onsubmit = async (e) => {
     e.preventDefault();
 
-    const name = form.querySelector('#name')?.value.trim();
-    const email = form.querySelector('#email')?.value.trim();
-    const message = form.querySelector('#message')?.value.trim();
-    const submitBtn = form.querySelector('.btn-submit');
+    // Cicha blokada botów wypełniających ukryte pole honeypot (_gotcha)
+    const gotchaInput = form.querySelector('input[name="_gotcha"]');
+    if (gotchaInput && gotchaInput.value) {
+      return;
+    }
 
-    // Walidacja
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!name || !email || !message || !emailRegex.test(email)) {
+    const vName = validateName();
+    const vEmail = validateEmail();
+    const vMsg = validateMessage();
+    const vConsent = validateConsent();
+
+    if (!vName || !vEmail || !vMsg || !vConsent) {
       showToast(translations[currentLang].form_error, true);
       return;
     }
 
-    // Symulacja wysyłania wiadomości
-    const originalBtnText = submitBtn.innerHTML;
-    submitBtn.innerHTML = translations[currentLang].form_sending;
-    submitBtn.disabled = true;
+    const selectedTopics = syncSelectedTopics();
+    const endpoint = form.getAttribute('action') || 'https://formspree.io/f/xwlojggq';
+    const rawSubject = form.querySelector('#subject')?.value.trim() || '';
+    const formData = new FormData(form);
 
-    setTimeout(() => {
-      submitBtn.innerHTML = originalBtnText;
-      submitBtn.disabled = false;
-      showToast(translations[currentLang].form_success, false);
-      form.reset();
-    }, 800);
+    if (!rawSubject) {
+      formData.set('subject', `Portfolio: ${selectedTopics}`);
+    }
+
+    if (submitBtnText) submitBtnText.textContent = translations[currentLang].form_sending;
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        showToast(translations[currentLang].form_success, false);
+        form.reset();
+        form.querySelectorAll('.form-group').forEach(g => g.classList.remove('has-error', 'is-valid'));
+        topicPills.forEach((p, idx) => p.classList.toggle('active', idx === 0));
+        syncSelectedTopics();
+        updateCharCounter();
+      } else {
+        showToast(translations[currentLang].form_send_error, true);
+      }
+    } catch (err) {
+      showToast(translations[currentLang].form_send_error, true);
+    } finally {
+      if (submitBtnText) submitBtnText.textContent = translations[currentLang].form_submit;
+      if (submitBtn) submitBtn.disabled = false;
+    }
   };
 }
 
@@ -1266,34 +1640,46 @@ function runIndexAnimations() {
   const introImage = document.querySelector('.intro-image');
   if (!introText || !introImage) return;
 
+  const targets = ['.hero-status-pill', '.intro-text', '.intro-subtitle', '.intro-cta', '.hero-highlights', '.intro-image'];
+
   // Zatrzymujemy jakiekolwiek trwające tweens, by uniknąć konfliktów i przyciemnienia
-  gsap.killTweensOf(['.intro-text', '.intro-subtitle', '.intro-cta', '.intro-image']);
+  gsap.killTweensOf(targets);
 
   // Reset styli inline
-  gsap.set(['.intro-text', '.intro-subtitle', '.intro-cta', '.intro-image'], {
+  gsap.set(targets, {
     clearProps: 'all'
   });
 
-  const tl = gsap.timeline({ defaults: { duration: 0.65, ease: "power2.out" } });
+  const tl = gsap.timeline({ defaults: { duration: 0.62, ease: "power2.out" } });
 
   tl.fromTo(introText,
-    { x: -30, opacity: 0 },
+    { x: -28, opacity: 0 },
     { x: 0, opacity: 1 }
   )
+  .fromTo('.hero-status-pill',
+    { y: -10, opacity: 0 },
+    { y: 0, opacity: 1 },
+    "-=0.45"
+  )
   .fromTo('.intro-subtitle',
-    { y: 15, opacity: 0 },
+    { y: 14, opacity: 0 },
+    { y: 0, opacity: 1 },
+    "-=0.4"
+  )
+  .fromTo('.intro-cta',
+    { y: 14, opacity: 0 },
     { y: 0, opacity: 1 },
     "-=0.35"
   )
-  .fromTo('.intro-cta',
-    { y: 15, opacity: 0 },
+  .fromTo('.hero-highlights',
+    { y: 12, opacity: 0 },
     { y: 0, opacity: 1 },
-    "-=0.3"
+    "-=0.35"
   )
   .fromTo(introImage,
-    { x: 30, opacity: 0, scale: 0.96 },
+    { x: 28, opacity: 0, scale: 0.96 },
     { x: 0, opacity: 1, scale: 1 },
-    "-=0.45"
+    "-=0.5"
   );
 }
 window.runIndexAnimations = runIndexAnimations;
@@ -1490,7 +1876,9 @@ function initPageScripts(namespace) {
     init3DTiltEffect();
     initGalleryEntrance();
   } else if (namespace === 'form') {
+    prepareContactInitialState();
     initContactForm();
+    initContactAnimations();
   } else if (namespace === 'omnie') {
     prepareSkillsInitialState();
     initSkillsAnimations();
@@ -1510,6 +1898,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           name: 'curtain-transition',
           async leave(data) {
+            stopSliderTimers();
             if (skillsObserver) {
               skillsObserver.disconnect();
               skillsObserver = null;
@@ -1550,6 +1939,8 @@ document.addEventListener('DOMContentLoaded', () => {
               prepareSkillsInitialState();
             } else if (nextNamespace === 'galeria') {
               prepareGalleryInitialState();
+            } else if (nextNamespace === 'form') {
+              prepareContactInitialState();
             }
 
             // 4. Odsłaniamy nową stronę - kurtyna zwija się w górę
@@ -1567,6 +1958,7 @@ document.addEventListener('DOMContentLoaded', () => {
               initGalleryEntrance();
             } else if (nextNamespace === 'form') {
               initContactForm();
+              initContactAnimations();
             } else if (nextNamespace === 'omnie') {
               initSkillsAnimations();
             }

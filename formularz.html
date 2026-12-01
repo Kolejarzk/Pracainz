@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Formularz kontaktowy | Rafał Klusek Portfolio</title>
   <meta name="description" content="Skontaktuj się w sprawie projektów graficznych, identyfikacji wizualnej i web designu." />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=8" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
@@ -72,43 +72,221 @@
             </p>
           </div>
 
-          <div class="contact-card">
-            <form class="contact-form" action="#" method="POST" novalidate>
-              <!-- Imię i nazwisko oraz adres e-mail -->
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="name"><span data-i18n="form_name_label">Imię i nazwisko</span> <span class="req">*</span></label>
-                  <input type="text" id="name" name="name" placeholder="np. Jan Kowalski" data-i18n-ph="form_name_ph" required>
+          <!-- Dwukolumnowy układ: Karta bezpośredniego kontaktu + Formularz wyceny -->
+          <div class="contact-layout">
+            <!-- Lewa kolumna: Bezpośrednie dane kontaktowe -->
+            <aside class="contact-info-panel">
+              <div class="hero-status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span data-i18n="contact_panel_status">Dostępny do nowych zleceń</span>
+              </div>
+
+              <h2 class="contact-panel-title" data-i18n="contact_panel_title">Porozmawiajmy o Twoim <span>projekcie</span></h2>
+              <p class="contact-panel-text" data-i18n="contact_panel_sub">
+                Wolisz bezpośredni kontakt mailowy? Skopiuj adres jednym kliknięciem lub napisz do mnie przez wybrane medium społecznościowe.
+              </p>
+
+              <div class="contact-info-list">
+                <!-- E-mail z przyciskiem kopiowania -->
+                <div class="contact-info-item">
+                  <div class="contact-info-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="3"/>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                  </div>
+                  <div class="contact-info-content">
+                    <span class="contact-info-label" data-i18n="contact_email_box_label">Bezpośredni e-mail</span>
+                    <div class="contact-email-row">
+                      <a href="mailto:kontakt@rafalklusek.pl" class="contact-email-link">kontakt@rafalklusek.pl</a>
+                      <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="kontakt@rafalklusek.pl">
+                        <span data-i18n="contact_copy_btn">Kopiuj</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
-                <div class="form-group">
-                  <label for="email"><span data-i18n="form_email_label">Adres e-mail</span> <span class="req">*</span></label>
-                  <input type="email" id="email" name="email" placeholder="twoj@email.pl" data-i18n-ph="form_email_ph" required>
+                <!-- Lokalizacja i tryb pracy -->
+                <div class="contact-info-item">
+                  <div class="contact-info-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                  </div>
+                  <div class="contact-info-content">
+                    <span class="contact-info-label" data-i18n="contact_loc_label">Lokalizacja i tryb pracy</span>
+                    <span class="contact-info-val" data-i18n="contact_loc_val">Radom, Polska &middot; Praca zdalna (PL / UE)</span>
+                  </div>
+                </div>
+
+                <!-- Czas odpowiedzi -->
+                <div class="contact-info-item">
+                  <div class="contact-info-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/>
+                      <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                  </div>
+                  <div class="contact-info-content">
+                    <span class="contact-info-label" data-i18n="contact_time_label">Czas odpowiedzi</span>
+                    <span class="contact-info-val" data-i18n="contact_time_val">Zazwyczaj do 24 godzin (pn–pt)</span>
+                  </div>
                 </div>
               </div>
 
-              <!-- Numer telefonu i temat -->
-              <div class="form-row">
+              <div class="contact-socials-wrap">
+                <span class="contact-info-label" data-i18n="social_title">Media społecznościowe:</span>
+                <div class="social-links">
+                  <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="social-link">Behance</a>
+                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn</a>
+                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
+                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link">Instagram</a>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Prawa kolumna: Formularz z pigułkami projektu i walidacją inline -->
+            <div class="contact-card">
+              <form class="contact-form" action="https://formspree.io/f/xwlojggq" method="POST" novalidate>
+                <!-- Pole anty-spamowe Honeypot (Formspree) oraz ukryte pole wybranych kategorii -->
+                <input type="text" name="_gotcha" style="display:none !important" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="hidden" name="project_type" id="projectTypeInput" value="Branding &amp; Logo">
+
+                <!-- Interaktywny wybór rodzaju projektu -->
                 <div class="form-group">
-                  <label for="phone"><span data-i18n="form_phone_label">Numer telefonu</span></label>
-                  <input type="tel" id="phone" name="phone" placeholder="+48 000 000 000" data-i18n-ph="form_phone_ph">
+                  <label id="topicLabel"><span data-i18n="form_topic_label">Czego dotyczy zapytanie?</span></label>
+                  <div class="topic-pills" role="group" aria-labelledby="topicLabel">
+                    <button type="button" class="topic-pill active" data-topic="branding" data-i18n="topic_branding">Branding &amp; Logo</button>
+                    <button type="button" class="topic-pill" data-topic="uiux" data-i18n="topic_uiux">UI/UX Design</button>
+                    <button type="button" class="topic-pill" data-topic="dtp" data-i18n="topic_dtp">Skład DTP &amp; Druk</button>
+                    <button type="button" class="topic-pill" data-topic="illustration" data-i18n="topic_illustration">Plakat &amp; Ilustracja</button>
+                    <button type="button" class="topic-pill" data-topic="other" data-i18n="topic_other">Inne zapytanie</button>
+                  </div>
                 </div>
 
-                <div class="form-group">
-                  <label for="subject"><span data-i18n="form_subject_label">Temat wiadomości</span></label>
-                  <input type="text" id="subject" name="subject" placeholder="np. Projekt logo i identyfikacji" data-i18n-ph="form_subject_ph">
+                <!-- Imię i nazwisko oraz adres e-mail -->
+                <div class="form-row">
+                  <div class="form-group" id="groupName">
+                    <label for="name"><span data-i18n="form_name_label">Imię i nazwisko</span> <span class="req">*</span></label>
+                    <div class="input-wrap">
+                      <input type="text" id="name" name="name" placeholder="np. Jan Kowalski" data-i18n-ph="form_name_ph" autocomplete="name" required>
+                    </div>
+                    <span class="field-error" id="errName" data-i18n="err_name">Podaj imię i nazwisko (min. 2 znaki).</span>
+                  </div>
+
+                  <div class="form-group" id="groupEmail">
+                    <label for="email"><span data-i18n="form_email_label">Adres e-mail</span> <span class="req">*</span></label>
+                    <div class="input-wrap">
+                      <input type="email" id="email" name="email" placeholder="twoj@email.pl" data-i18n-ph="form_email_ph" autocomplete="email" required>
+                    </div>
+                    <span class="field-error" id="errEmail" data-i18n="err_email">Podaj poprawny adres e-mail.</span>
+                  </div>
+                </div>
+
+                <!-- Numer telefonu i temat -->
+                <div class="form-row">
+                  <div class="form-group" id="groupPhone">
+                    <label for="phone"><span data-i18n="form_phone_label">Numer telefonu</span></label>
+                    <div class="input-wrap">
+                      <input type="tel" id="phone" name="phone" placeholder="+48 000 000 000" data-i18n-ph="form_phone_ph" autocomplete="tel">
+                    </div>
+                  </div>
+
+                  <div class="form-group" id="groupSubject">
+                    <label for="subject"><span data-i18n="form_subject_label">Nazwa marki / Temat</span></label>
+                    <div class="input-wrap">
+                      <input type="text" id="subject" name="subject" placeholder="np. Rebranding kawiarni" data-i18n-ph="form_subject_ph">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Treść wiadomości z licznikiem znaków -->
+                <div class="form-group" id="groupMessage">
+                  <div class="label-row">
+                    <label for="message"><span data-i18n="form_msg_label">Treść wiadomości</span> <span class="req">*</span></label>
+                    <span class="char-counter" id="charCounter">0 / 500</span>
+                  </div>
+                  <div class="input-wrap">
+                    <textarea id="message" name="message" rows="4" maxlength="500" placeholder="Opisz krótko swój projekt, termin lub oczekiwania..." data-i18n-ph="form_msg_ph" required></textarea>
+                  </div>
+                  <span class="field-error" id="errMessage" data-i18n="err_message">Wpisz treść wiadomości (min. 10 znaków).</span>
+                </div>
+
+                <!-- Zgoda RODO / Polityka prywatności -->
+                <div class="form-group form-consent-group" id="groupConsent">
+                  <label class="consent-label" for="rodoConsent">
+                    <input type="checkbox" id="rodoConsent" name="rodoConsent" value="Zaakceptowano (RODO)" required>
+                    <span class="consent-custom-box" aria-hidden="true"></span>
+                    <span class="consent-text">
+                      <span data-i18n="form_consent">Wyrażam zgodę na przetwarzanie podanych danych osobowych w celu odpowiedzi na przesłane zapytanie kontaktowe (zgodnie z RODO).</span>
+                      <span class="req">*</span>
+                    </span>
+                  </label>
+                  <span class="field-error" id="errConsent" data-i18n="err_consent">Zaznacz zgodę, aby wysłać wiadomość.</span>
+                </div>
+
+                <!-- Przycisk wysyłki -->
+                <button type="submit" class="btn-submit">
+                  <span class="btn-submit-text" data-i18n="form_submit">Wyślij wiadomość</span>
+                  <span class="btn-submit-arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Sekcja rozwijanego FAQ o procesie współpracy -->
+          <div class="faq-section">
+            <h2 class="faq-heading" data-i18n="faq_title">Najczęściej zadawane <span>pytania</span></h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span data-i18n="faq_q1">Jak przebiega proces współpracy nad projektem?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer-wrap">
+                  <div class="faq-answer-inner">
+                    <p data-i18n="faq_a1">Współpracę zaczynamy od krótkiego briefu i określenia celów wizerunkowych marki. Następnie przygotowuję wstępne koncepcje kierunku wizualnego, dopracowuję wybrany wariant w oparciu o Twoje uwagi i przekazuję komplet uporządkowanych plików produkcyjnych.</p>
+                  </div>
                 </div>
               </div>
 
-              <!-- Treść wiadomości -->
-              <div class="form-group">
-                <label for="message"><span data-i18n="form_msg_label">Treść wiadomości</span> <span class="req">*</span></label>
-                <textarea id="message" name="message" rows="5" placeholder="Wpisz treść wiadomości..." data-i18n-ph="form_msg_ph" required></textarea>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span data-i18n="faq_q2">W jakich formatach otrzymam gotowe pliki końcowe?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer-wrap">
+                  <div class="faq-answer-inner">
+                    <p data-i18n="faq_a2">W przypadku identyfikacji wizualnej i druku przekazuję pełny pakiet wektorowy oraz rastrowy (AI, EPS, PDF drukarski CMYK ze spadami, SVG oraz PNG/JPG). Projekty interfejsów UI/UX dostarczam jako uporządkowane pliki źródłowe Figma z biblioteką komponentów.</p>
+                  </div>
+                </div>
               </div>
 
-              <!-- Przycisk wysyłki -->
-              <button type="submit" class="btn-submit" data-i18n="form_submit">Wyślij wiadomość</button>
-            </form>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span data-i18n="faq_q3">Ile czasu zajmuje realizacja identyfikacji lub projektu UI?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer-wrap">
+                  <div class="faq-answer-inner">
+                    <p data-i18n="faq_a3">Pojedyncze materiały graficzne, plakaty lub druki akcydensowe powstają zazwyczaj w 3–5 dni roboczych. Kompleksowa identyfikacja wizualna z księgą znaku lub projekt aplikacji zajmuje średnio od 2 do 4 tygodni, w zależności od zakresu prac.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span data-i18n="faq_q4">Czy wycena projektu jest bezpłatna i niezobowiązująca?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer-wrap">
+                  <div class="faq-answer-inner">
+                    <p data-i18n="faq_a4">Tak — po krótkim opisaniu zakresu zlecenia w formularzu przygotowuję bezpłatną, przejrzystą wycenę wraz z proponowanym harmonogramem etapów przed rozpoczęciem prac projektowych.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </main>
@@ -122,6 +300,6 @@
 
   <!-- Biblioteki i skrypty JS -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
