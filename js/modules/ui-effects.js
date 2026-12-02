@@ -181,15 +181,23 @@ function initCustomCursor() {
     }
   });
 
-  const interactiveSelector = 'a, button, .filter-btn, .lang-switcher, .hamburger, .social-link, .modal-close, .modal-nav-btn, .modal-swatch, .cv-button, .topic-pill, .copy-email-btn, .consent-label, .faq-trigger';
-  const textInputSelector = 'input:not([type="checkbox"]):not([type="radio"]), textarea';
+  const interactiveSelector = 'a, button, .filter-btn, .lang-switcher, .hamburger, .social-link, .modal-close, .modal-nav-btn, .modal-swatch, .cv-button, .topic-pill, .copy-email-btn, .consent-label, .faq-trigger, .cs-swatch, .cs-back-link, .modal-full-page-btn';
+  const textInputSelector = 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea';
 
   // Reakcja na interaktywne elementy (delegacja zdarzeń na document)
   document.addEventListener('mouseover', (e) => {
     const target = e.target;
     if (!target) return;
 
-    if (target.closest('.gallery-item, .slider-card')) {
+    if (target.closest('.ba-stage')) {
+      follower.classList.remove('cursor-hover', 'cursor-text');
+      dot.classList.remove('cursor-hover');
+      follower.classList.add('cursor-view');
+      dot.style.opacity = '0';
+      if (cursorLabel) {
+        cursorLabel.textContent = currentLang === 'en' ? 'DRAG' : 'PRZESUŃ';
+      }
+    } else if (target.closest('.gallery-item, .slider-card')) {
       follower.classList.remove('cursor-hover', 'cursor-text');
       dot.classList.remove('cursor-hover');
       follower.classList.add('cursor-view');
@@ -215,7 +223,11 @@ function initCustomCursor() {
     const related = e.relatedTarget;
     if (!target) return;
 
-    if (target.closest('.gallery-item, .slider-card') && (!related || !related.closest('.gallery-item, .slider-card'))) {
+    if (target.closest('.ba-stage') && (!related || !related.closest('.ba-stage'))) {
+      follower.classList.remove('cursor-view');
+      dot.style.opacity = '1';
+      if (cursorLabel) cursorLabel.textContent = '';
+    } else if (target.closest('.gallery-item, .slider-card') && (!related || !related.closest('.gallery-item, .slider-card'))) {
       follower.classList.remove('cursor-view');
       dot.style.opacity = '1';
       if (cursorLabel) cursorLabel.textContent = '';

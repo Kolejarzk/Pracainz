@@ -13,6 +13,7 @@ const projectsData = [
     indexLabel: "01",
     year: "2025",
     category: "branding",
+    caseStudyUrl: "case-study.html",
     image: "images/projekt1.jpg",
     toolsList: ["Adobe Illustrator", "Adobe InDesign", "Adobe Photoshop", "Prepress CMYK"],
     palette: [

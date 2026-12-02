@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Oron — Case Study | Rafał Klusek Portfolio</title>
+  <meta name="description" content="Rozbudowane Case Study identyfikacji wizualnej marki rzemieślniczej Atelier Oron: konstrukcja sygnetu, księga znaku, prepress DTP i uszlachetnienia druku." />
+  <!-- Modularne arkusze stylów CSS -->
+  <link rel="stylesheet" href="css/base.css?v=14" />
+  <link rel="stylesheet" href="css/home.css?v=14" />
+  <link rel="stylesheet" href="css/gallery.css?v=14" />
+  <link rel="stylesheet" href="css/contact.css?v=14" />
+  <link rel="stylesheet" href="css/about.css?v=14" />
+  <link rel="stylesheet" href="css/case-study.css?v=14" />
+  <link rel="stylesheet" href="css/responsive.css?v=14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <!-- Barba.js Core -->
+  <script src="https://cdn.jsdelivr.net/npm/@barba/core@2.9.7"></script>
+</head>
+<body>
+
+  <!-- Interaktywny kursor autorski -->
+  <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="custom-cursor-follower" id="cursorFollower" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Nakładka kurtynowa do animacji przejść między podstronami -->
+  <ul class="transition">
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+  </ul>
+
+  <div class="wrapper">
+    <!-- Górny pasek nawigacyjny -->
+    <header>
+      <nav class="navbar">
+        <div class="logo">
+          <a href="index.html">Rafał Klusek <span>| Design</span></a>
+        </div>
+
+        <div class="nav-right">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html" data-i18n="nav_home">Strona główna</a></li>
+            <li><a href="galeria.html" class="active" data-i18n="nav_gallery">Galeria prac</a></li>
+            <li><a href="formularz.html" data-i18n="nav_contact">Formularz kontaktowy</a></li>
+            <li><a href="omnie.html" data-i18n="nav_about">O mnie</a></li>
+          </ul>
+
+          <button type="button" class="lang-switcher" id="langSwitcher" aria-label="Przełącz język PL / EN" title="Zmień język / Switch language">
+            <span class="lang-btn active" data-lang="pl">PL</span>
+            <span class="lang-btn" data-lang="en">EN</span>
+          </button>
+
+          <div class="hamburger" id="hamburger" aria-label="Przełącznik menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div class="content-wrapper" data-barba="wrapper">
+      <!-- Kontener Barba.js dedykowanej podstrony Case Study -->
+      <main data-barba="container" data-barba-namespace="case-study" class="cs-main">
+        <article class="cs-page">
+
+          <!-- 1. SEKCJA HERO Z ANIMACJĄ TEXT REVEAL I PARALAKSĄ OBRAZU -->
+          <section class="cs-hero">
+            <div class="cs-topbar">
+              <a href="galeria.html" class="cs-back-link" data-i18n="cs_back_btn">&larr; Powrót do galerii prac</a>
+              <div class="cs-badges">
+                <span class="gallery-badge" data-i18n="cs_badge_cat">Branding &amp; DTP</span>
+                <span class="gallery-featured-pill" data-i18n="cs_badge_type">Projekt flagowy &middot; 2025</span>
+              </div>
+            </div>
+
+            <div class="cs-hero-heading">
+              <h1 class="cs-title">
+                <span class="cs-reveal-mask">
+                  <span class="cs-reveal-line" data-i18n="cs_hero_title_1">Atelier Oron — System</span>
+                </span>
+                <span class="cs-reveal-mask">
+                  <span class="cs-reveal-line" data-i18n="cs_hero_title_2">identyfikacji <span>wizualnej</span></span>
+                </span>
+              </h1>
+              <p class="cs-lead" data-i18n="cs_hero_lead">
+                Kompleksowy język wizualny dla autorskiej pracowni ceramiki kamionkowej i obiektów wnętrzarskich. Połączenie matematycznej dyscypliny siatki izometrycznej z fakturą bawełnianych papierów i miedzianym hot-stampingiem.
+              </p>
+            </div>
+
+            <!-- Pasek metadanych projektu -->
+            <div class="cs-meta-strip">
+              <div class="cs-meta-cell">
+                <span class="cs-meta-label" data-i18n="cs_meta_client_l">Klient / Marka</span>
+                <strong class="cs-meta-value" data-i18n="cs_meta_client_v">Atelier Oron (Koncepcja)</strong>
+              </div>
+              <div class="cs-meta-cell">
+                <span class="cs-meta-label" data-i18n="cs_meta_role_l">Rola projektowa</span>
+                <strong class="cs-meta-value" data-i18n="cs_meta_role_v">Art Direction, Branding, Prepress DTP</strong>
+              </div>
+              <div class="cs-meta-cell">
+                <span class="cs-meta-label" data-i18n="cs_meta_time_l">Czas realizacji</span>
+                <strong class="cs-meta-value" data-i18n="cs_meta_time_v">5 tygodni (2025)</strong>
+              </div>
+              <div class="cs-meta-cell">
+                <span class="cs-meta-label" data-i18n="cs_meta_tools_l">Wykorzystane narzędzia</span>
+                <div class="cs-tool-chips">
+                  <span>Illustrator</span>
+                  <span>InDesign</span>
+                  <span>Photoshop</span>
+                  <span>Prepress CMYK</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Główne zdjęcie ekspozycyjne ze ScrollTrigger Parallax -->
+            <div class="cs-hero-media" id="csHeroMedia">
+              <img src="images/projekt1.jpg" alt="Atelier Oron — zestaw identyfikacji wizualnej i druków akcydensowych" id="csHeroImg" />
+            </div>
+          </section>
+
+          <!-- 2. SEKCJA STATYSTYK Z ANIMOWANYMI LICZNIKAMI GSAP -->
+          <section class="cs-section cs-stats-section" id="csStatsSection">
+            <div class="cs-section-head">
+              <span class="cs-kicker" data-i18n="cs_stats_kicker">Projekt w liczbach</span>
+              <h2 class="cs-heading" data-i18n="cs_stats_title">Skala opracowania <span>projektowego</span></h2>
+            </div>
+
+            <div class="cs-stats-grid">
+              <div class="cs-stat-card">
+                <div class="cs-stat-number-wrap">
+                  <span class="cs-stat-counter" data-target="32">0</span>
+                </div>
+                <p class="cs-stat-label" data-i18n="cs_stat_1_label">Strony Księgi Znaku (InDesign)</p>
+              </div>
+
+              <div class="cs-stat-card">
+                <div class="cs-stat-number-wrap">
+                  <span class="cs-stat-counter" data-target="14">0</span>
+                  <span class="cs-stat-suffix">+</span>
+                </div>
+                <p class="cs-stat-label" data-i18n="cs_stat_2_label">Elementów druku i opakowań</p>
+              </div>
+
+              <div class="cs-stat-card">
+                <div class="cs-stat-number-wrap">
+                  <span class="cs-stat-counter" data-target="4">0</span>
+                </div>
+                <p class="cs-stat-label" data-i18n="cs_stat_3_label">Narzędzia i techniki prepress</p>
+              </div>
+
+              <div class="cs-stat-card">
+                <div class="cs-stat-number-wrap">
+                  <span class="cs-stat-counter" data-target="12">0</span>
+                  <span class="cs-stat-suffix">mm</span>
+                </div>
+                <p class="cs-stat-label" data-i18n="cs_stat_4_label">Minimalna skala stempla w glinie</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. INTERAKTYWNE PORÓWNANIE BEFORE / AFTER (SIATKA WEKTOROWA VS FOLIA MIEDZIANA) -->
+          <section class="cs-section cs-ba-section" id="csBeforeAfterSection">
+            <div class="cs-section-head">
+              <span class="cs-kicker" data-i18n="cs_ba_kicker">Konstrukcja vs Wdrożenie</span>
+              <h2 class="cs-heading" data-i18n="cs_ba_title">Od siatki geometrycznej do <span>tłoczenia folią</span></h2>
+              <p class="cs-subdesc" data-i18n="cs_ba_desc">
+                Przeciągnij suwak w lewo lub w prawo, aby porównać wektorową siatkę konstrukcyjną monogramu AO (linie izometryczne 60°, węzły Béziera i pole ochronne 2x) z finalnym efektem uszlachetnienia miedzianą folią na papierze Gmund Charcoal.
+              </p>
+            </div>
+
+            <div class="ba-stage" id="baStage" style="--ba-pos: 50%;">
+              <!-- WARSTWA BAZOWA (PO / AFTER): Finalny monogram w miedzianym hot-stampingu -->
+              <div class="ba-layer ba-after">
+                <span class="ba-badge ba-badge-after" data-i18n="cs_ba_after_tag">PO: Finalny druk (Folia miedziana)</span>
+                <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="charcoalPaper" cx="50%" cy="44%" r="68%">
+                      <stop offset="0%" stop-color="#282624"/>
+                      <stop offset="60%" stop-color="#1B1A18"/>
+                      <stop offset="100%" stop-color="#121110"/>
+                    </radialGradient>
+                    <linearGradient id="copperFoil" x1="15%" y1="10%" x2="85%" y2="90%">
+                      <stop offset="0%" stop-color="#F5C9A6"/>
+                      <stop offset="28%" stop-color="#D58A60"/>
+                      <stop offset="52%" stop-color="#9A5633"/>
+                      <stop offset="76%" stop-color="#E8A980"/>
+                      <stop offset="100%" stop-color="#B06840"/>
+                    </linearGradient>
+                    <filter id="debossShadow" x="-15%" y="-15%" width="130%" height="130%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.65"/>
+                    </filter>
+                  </defs>
+
+                  <!-- Tło papieru bawełnianego Gmund Charcoal -->
+                  <rect width="960" height="540" fill="url(#charcoalPaper)"/>
+                  <rect x="36" y="36" width="888" height="468" rx="6" fill="none" stroke="rgba(200, 125, 85, 0.18)" stroke-width="1"/>
+
+                  <!-- Zewnętrzny i wewnętrzny sześciokąt w miedzianej folii -->
+                  <g filter="url(#debossShadow)" stroke="url(#copperFoil)" fill="none" stroke-linecap="square" stroke-linejoin="miter">
+                    <polygon points="480,82 608.2,156 608.2,304 480,378 351.8,304 351.8,156" stroke-width="7"/>
+                    <polygon points="480,104 589.1,167 589.1,293 480,356 370.9,293 370.9,167" stroke-width="2.2" opacity="0.85"/>
+                    <!-- Monogram AO -->
+                    <path d="M416 296 L462 164 L508 296" stroke-width="8.5"/>
+                    <line x1="432" y1="254" x2="492" y2="254" stroke-width="6.5"/>
+                    <circle cx="508" cy="230" r="56" stroke-width="8.5"/>
+                  </g>
+
+                  <!-- Logotyp i podtytuł -->
+                  <text x="480" y="432" text-anchor="middle" fill="#EAE3D5" font-family="Montserrat, sans-serif" font-size="22" font-weight="700" letter-spacing="10">ATELIER ORON</text>
+                  <text x="480" y="462" text-anchor="middle" fill="#C87D55" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="600" letter-spacing="5.5">CERAMICS &amp; OBJECTS &middot; EST. 2025</text>
+                </svg>
+              </div>
+
+              <!-- WARSTWA PRZYCINANA (PRZED / BEFORE): Siatka geometryczna CAD / Illustrator -->
+              <div class="ba-layer ba-before" id="baBeforeLayer">
+                <span class="ba-badge ba-badge-before" data-i18n="cs_ba_before_tag">PRZED: Siatka konstrukcyjna CAD / Wektor</span>
+                <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  <defs>
+                    <pattern id="cadGridSmall" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+                    </pattern>
+                    <pattern id="cadGridLarge" width="120" height="120" patternUnits="userSpaceOnUse">
+                      <rect width="120" height="120" fill="url(#cadGridSmall)"/>
+                      <path d="M 120 0 L 0 0 0 120" fill="none" stroke="rgba(56, 189, 248, 0.12)" stroke-width="1"/>
+                    </pattern>
+                  </defs>
+
+                  <!-- Ciemne tło kreślarskie z siatką milimetrową -->
+                  <rect width="960" height="540" fill="#111318"/>
+                  <rect width="960" height="540" fill="url(#cadGridLarge)"/>
+
+                  <!-- Pole ochronne 2x i osie symetrii -->
+                  <rect x="292" y="46" width="376" height="442" fill="none" stroke="rgba(242, 53, 53, 0.45)" stroke-width="1.2" stroke-dasharray="6 5"/>
+                  <line x1="480" y1="20" x2="480" y2="520" stroke="rgba(56, 189, 248, 0.38)" stroke-width="1" stroke-dasharray="4 4"/>
+                  <line x1="180" y1="230" x2="780" y2="230" stroke="rgba(56, 189, 248, 0.38)" stroke-width="1" stroke-dasharray="4 4"/>
+                  <!-- Osie izometryczne 60 stopni -->
+                  <line x1="250" y1="97" x2="710" y2="363" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1" stroke-dasharray="5 5"/>
+                  <line x1="250" y1="363" x2="710" y2="97" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1" stroke-dasharray="5 5"/>
+
+                  <!-- Okręgi konstrukcyjne R=148, r=126, r=56 -->
+                  <circle cx="480" cy="230" r="148" fill="none" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1" stroke-dasharray="4 4"/>
+                  <circle cx="480" cy="230" r="126" fill="none" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" stroke-dasharray="3 3"/>
+                  <circle cx="508" cy="230" r="68" fill="none" stroke="rgba(242, 53, 53, 0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+
+                  <!-- Siatka obrysu wektorowego dokładnie w tych samych współrzędnych co warstwa PO -->
+                  <g fill="none" stroke="#F8FAFC" stroke-linecap="square" stroke-linejoin="miter">
+                    <polygon points="480,82 608.2,156 608.2,304 480,378 351.8,304 351.8,156" stroke-width="2"/>
+                    <polygon points="480,104 589.1,167 589.1,293 480,356 370.9,293 370.9,167" stroke="#64748B" stroke-width="1.2"/>
+                    <path d="M416 296 L462 164 L508 296" stroke="#F23535" stroke-width="2.4"/>
+                    <line x1="432" y1="254" x2="492" y2="254" stroke="#F23535" stroke-width="2"/>
+                    <circle cx="508" cy="230" r="56" stroke="#38BDF8" stroke-width="2.4"/>
+                  </g>
+
+                  <!-- Węzły kotwiczące krzywych Béziera (kwadraty Illustratora) -->
+                  <g fill="#111318" stroke="#F23535" stroke-width="2">
+                    <rect x="476" y="78" width="8" height="8"/>
+                    <rect x="604.2" y="152" width="8" height="8"/>
+                    <rect x="604.2" y="300" width="8" height="8"/>
+                    <rect x="476" y="374" width="8" height="8"/>
+                    <rect x="347.8" y="300" width="8" height="8"/>
+                    <rect x="347.8" y="152" width="8" height="8"/>
+                    <rect x="458" y="160" width="8" height="8"/>
+                    <rect x="412" y="292" width="8" height="8"/>
+                    <rect x="504" y="292" width="8" height="8"/>
+                  </g>
+                  <g fill="#111318" stroke="#38BDF8" stroke-width="2">
+                    <circle cx="508" cy="174" r="4"/>
+                    <circle cx="564" cy="230" r="4"/>
+                    <circle cx="508" cy="286" r="4"/>
+                    <circle cx="452" cy="230" r="4"/>
+                  </g>
+
+                  <!-- Linie bazowe typografii i opisy wymiarowe CAD -->
+                  <line x1="330" y1="413" x2="630" y2="413" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1"/>
+                  <line x1="330" y1="434" x2="630" y2="434" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1"/>
+                  <text x="480" y="432" text-anchor="middle" fill="none" stroke="#94A3B8" stroke-width="1" font-family="Montserrat, sans-serif" font-size="22" font-weight="700" letter-spacing="10">ATELIER ORON</text>
+
+                  <text x="304" y="66" fill="#F23535" font-family="monospace" font-size="11">CLEAR SPACE = 2.0x</text>
+                  <text x="622" y="152" fill="#38BDF8" font-family="monospace" font-size="11">&ang; 60.0&deg; ISOMETRIC</text>
+                  <text x="622" y="226" fill="#94A3B8" font-family="monospace" font-size="11">R = 148u / r = 56u</text>
+                  <text x="304" y="474" fill="#64748B" font-family="monospace" font-size="11">TRACKING +420 &middot; GRID 24px</text>
+                </svg>
+              </div>
+
+              <!-- PIONOWY UCHWYT PODZIAŁU -->
+              <div class="ba-divider" id="baDivider" aria-hidden="true">
+                <div class="ba-handle">
+                  <span>&larr;</span>
+                  <span>&rarr;</span>
+                </div>
+              </div>
+
+              <!-- Dostępny suwak (obsługa myszy, dotyku i klawiatury) -->
+              <input
+                type="range"
+                class="ba-range"
+                id="baRange"
+                min="4"
+                max="96"
+                value="50"
+                aria-label="Porównanie siatki konstrukcyjnej przed i finalnego projektu po"
+              />
+            </div>
+          </section>
+
+          <!-- 4. WIZUALNA OŚ CZASU PROCESU PROJEKTOWEGO (SCROLLTRIGGER TIMELINE) -->
+          <section class="cs-section cs-timeline-section" id="csTimelineSection">
+            <div class="cs-section-head">
+              <span class="cs-kicker" data-i18n="cs_tl_kicker">Oś czasu realizacji</span>
+              <h2 class="cs-heading" data-i18n="cs_tl_title">Proces projektowy <span>krok po kroku</span></h2>
+              <p class="cs-subdesc" data-i18n="cs_tl_desc">
+                Przewijaj w dół, aby prześledzić kolejne etapy powstawania systemu identyfikacji — od strategii i wykreślenia sygnetu po zamknięcie plików produkcyjnych dla drukarni.
+              </p>
+            </div>
+
+            <div class="cs-timeline" id="csTimeline">
+              <!-- Tło osi oraz aktywna czerwona linia rysowana przez ScrollTrigger -->
+              <div class="cs-timeline-track" aria-hidden="true">
+                <div class="cs-timeline-progress" id="csTimelineProgress"></div>
+              </div>
+
+              <!-- Etap 01 -->
+              <div class="cs-tl-item">
+                <div class="cs-tl-dot" aria-hidden="true"><span>01</span></div>
+                <div class="cs-tl-card">
+                  <span class="cs-tl-week" data-i18n="cs_tl_1_week">Etap 01 &middot; Tydzień 1</span>
+                  <h3 data-i18n="cs_tl_1_title">Badania rynku, archetyp marki i kierunek artystyczny</h3>
+                  <p data-i18n="cs_tl_1_desc">Analiza europejskich pracowni ceramiki autorskiej i galerii obiektu. Zdefiniowanie pozycjonowania marki oraz dobór fizycznych próbek surowców: grafitowego papieru bawełnianego, surowego lnu i utlenionej miedzi.</p>
+                </div>
+              </div>
+
+              <!-- Etap 02 -->
+              <div class="cs-tl-item">
+                <div class="cs-tl-dot" aria-hidden="true"><span>02</span></div>
+                <div class="cs-tl-card">
+                  <span class="cs-tl-week" data-i18n="cs_tl_2_week">Etap 02 &middot; Tydzień 2</span>
+                  <h3 data-i18n="cs_tl_2_title">Siatka izometryczna i konstrukcja monogramu AO</h3>
+                  <p data-i18n="cs_tl_2_desc">Wykreślenie heksagonalnego sygnetu pod kątem 60° z optyczną korektą złączeń kresek (ink-traps). Testy skalowalności znaku od wielkoformatowego szyldu aż do fizycznego stempla 12 mm wyciskanego w mokrej kamionce.</p>
+                </div>
+              </div>
+
+              <!-- Etap 03 -->
+              <div class="cs-tl-item">
+                <div class="cs-tl-dot" aria-hidden="true"><span>03</span></div>
+                <div class="cs-tl-card">
+                  <span class="cs-tl-week" data-i18n="cs_tl_3_week">Etap 03 &middot; Tydzień 3</span>
+                  <h3 data-i18n="cs_tl_3_title">Architektura typografii i kodyfikacja palety barw</h3>
+                  <p data-i18n="cs_tl_3_desc">Zestawienie klasycznego szeryfu Cormorant Garamond o wysokim kontraście z geometrycznym krojem Plus Jakarta Sans. Ustalenie rygorystycznych proporcji kolorystycznych (60% grafit, 20% krem, 15% len, 5% miedź).</p>
+                </div>
+              </div>
+
+              <!-- Etap 04 -->
+              <div class="cs-tl-item">
+                <div class="cs-tl-dot" aria-hidden="true"><span>04</span></div>
+                <div class="cs-tl-card">
+                  <span class="cs-tl-week" data-i18n="cs_tl_4_week">Etap 04 &middot; Tydzień 4</span>
+                  <h3 data-i18n="cs_tl_4_title">Skład 32-stronicowej Księgi Znaku w Adobe InDesign</h3>
+                  <p data-i18n="cs_tl_4_desc">Opracowanie wielokolumnowej publikacji dokumentującej pole ochronne (2x), warianty kolorystyczne i monochromatyczne, zasady fotografii studyjnej oraz katalog niedozwolonych modyfikacji logo.</p>
+                </div>
+              </div>
+
+              <!-- Etap 05 -->
+              <div class="cs-tl-item">
+                <div class="cs-tl-dot" aria-hidden="true"><span>05</span></div>
+                <div class="cs-tl-card">
+                  <span class="cs-tl-week" data-i18n="cs_tl_5_week">Etap 05 &middot; Tydzień 5</span>
+                  <h3 data-i18n="cs_tl_5_title">Prepress DTP, matryce tłoczeń i pakiet produkcyjny</h3>
+                  <p data-i18n="cs_tl_5_desc">Przygotowanie zamkniętych plików PDF/X-1a w profilu FOGRA47 Uncoated ze spadami 3 mm, pasami cięcia oraz osobnymi wektorowymi kliszami pod tłoczenie wklęsłe (blind debossing) i miedziany hot-stamping.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </article>
+
+        <!-- 5. HORIZONTAL SCROLL SHOWCASE (4 PLANSZE SYSTEMU IDENTYFIKACJI) -->
+        <section class="cs-hscroll-pin-wrap" id="csHScrollWrap">
+          <div class="cs-hscroll-header">
+            <div>
+              <span class="cs-kicker" data-i18n="cs_hs_kicker">Kluczowe plansze systemu (Horizontal Scroll)</span>
+              <h2 class="cs-heading" data-i18n="cs_hs_title">Architektura systemu <span>identyfikacji</span></h2>
+            </div>
+            <span class="cs-hscroll-hint" data-i18n="cs_hs_hint">Przewijaj stronę w dół, aby przesuwać plansze poziomo &rarr;</span>
+          </div>
+
+          <div class="cs-hscroll-viewport" id="csHScrollViewport">
+            <div class="cs-hscroll-track" id="csHScrollTrack">
+
+              <!-- Plansza 01: Skalowalność i warianty responsywne znaku -->
+              <article class="cs-board">
+                <div class="cs-board-top">
+                  <span class="cs-board-num" data-i18n="cs_b1_num">Plansza 01 / 04</span>
+                  <h3 data-i18n="cs_b1_title">Warianty responsywne znaku i skala 12 mm</h3>
+                  <p data-i18n="cs_b1_desc">System trzech wariantów sygnetu dostosowanych do rozmiaru nośnika — od pełnego logotypu z datą założenia po uproszczony mikro-znak pozbawiony drobnych detali, gwarantujący czyste odbicie w glinie.</p>
+                </div>
+                <div class="cs-board-visual cs-lockups-showcase">
+                  <div class="cs-lockup-item">
+                    <svg viewBox="0 0 120 120" class="cs-lockup-svg cs-lockup-lg" aria-hidden="true">
+                      <polygon points="60,12 102,36 102,84 60,108 18,84 18,36" fill="none" stroke="#C87D55" stroke-width="3"/>
+                      <polygon points="60,20 95,40 95,80 60,100 25,80 25,40" fill="none" stroke="#C87D55" stroke-width="1.2" opacity="0.7"/>
+                      <path d="M38 80 L54 38 L70 80" fill="none" stroke="#EAE3D5" stroke-width="3.4"/>
+                      <line x1="43" y1="67" x2="65" y2="67" stroke="#EAE3D5" stroke-width="2.6"/>
+                      <circle cx="70" cy="59" r="18" fill="none" stroke="#C87D55" stroke-width="3.4"/>
+                    </svg>
+                    <span data-i18n="cs_b1_v1">Pełny logotyp (&gt; 35 mm)</span>
+                  </div>
+                  <div class="cs-lockup-item">
+                    <svg viewBox="0 0 100 100" class="cs-lockup-svg cs-lockup-md" aria-hidden="true">
+                      <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="#C87D55" stroke-width="3.6"/>
+                      <path d="M32 68 L45 33 L58 68" fill="none" stroke="#EAE3D5" stroke-width="3.8"/>
+                      <circle cx="59" cy="50" r="15" fill="none" stroke="#C87D55" stroke-width="3.8"/>
+                    </svg>
+                    <span data-i18n="cs_b1_v2">Sygnet (18–35 mm)</span>
+                  </div>
+                  <div class="cs-lockup-item">
+                    <svg viewBox="0 0 80 80" class="cs-lockup-svg cs-lockup-sm" aria-hidden="true">
+                      <polygon points="40,10 66,25 66,55 40,70 14,55 14,25" fill="none" stroke="#C87D55" stroke-width="4.5"/>
+                      <circle cx="40" cy="40" r="11" fill="#C87D55"/>
+                    </svg>
+                    <span data-i18n="cs_b1_v3">Stempel (12 mm)</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Plansza 02: Typografia -->
+              <article class="cs-board">
+                <div class="cs-board-top">
+                  <span class="cs-board-num" data-i18n="cs_b2_num">Plansza 02 / 04</span>
+                  <h3 data-i18n="cs_b2_title">System typograficzny i hierarchia redakcyjna</h3>
+                  <p data-i18n="cs_b2_desc">Kontrast szlachetnego kroju szeryfowego w tytulariach z techniczną przejrzystością bezszeryfowego pisma w tekstach ciągłych, certyfikatach i oznaczeniach serii.</p>
+                </div>
+                <div class="cs-board-visual cs-type-specimen">
+                  <div class="cs-type-row">
+                    <span class="cs-type-meta" data-i18n="cs_b2_role1">Nagłówki i ekspozycja (Display Serif)</span>
+                    <div class="cs-serif-sample">Aa Bb &mdash; Cormorant Garamond</div>
+                  </div>
+                  <div class="cs-type-row">
+                    <span class="cs-type-meta" data-i18n="cs_b2_role2">Tekst ciągły i metadane (Body &amp; UI Sans)</span>
+                    <div class="cs-sans-sample">Plus Jakarta Sans &middot; 0123456789 &middot; CERAMICS</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Plansza 03: Proporcje kolorów i klikalne próbki HEX -->
+              <article class="cs-board">
+                <div class="cs-board-top">
+                  <span class="cs-board-num" data-i18n="cs_b3_num">Plansza 03 / 04</span>
+                  <h3 data-i18n="cs_b3_title">Proporcje surowców i paleta HEX / Pantone</h3>
+                  <p data-i18n="cs_b3_desc">Dominacja głębokiego, matowego grafitu i naturalnej bawełny pozwala traktować miedzianą folię (Pantone 876 C) jak biżuteryjny akcent skupiający wzrok. Kliknij próbkę, aby skopiować HEX.</p>
+                </div>
+                <div class="cs-board-visual cs-palette-board" id="csPaletteBoard">
+                  <div class="cs-ratio-bar" aria-hidden="true">
+                    <span style="width: 60%; background: #1C1B19;" title="60%">60%</span>
+                    <span style="width: 20%; background: #EAE3D5; color: #1C1B19;" title="20%">20%</span>
+                    <span style="width: 15%; background: #8A8277; color: #141413;" title="15%">15%</span>
+                    <span style="width: 5%; background: #C87D55;" title="5%"></span>
+                  </div>
+                  <div class="cs-swatches-grid">
+                    <button type="button" class="cs-swatch" data-hex="#1C1B19">
+                      <span class="cs-swatch-chip" style="background: #1C1B19;"></span>
+                      <span class="cs-swatch-code">#1C1B19</span>
+                      <span class="cs-swatch-sub">Gmund Charcoal (60%)</span>
+                    </button>
+                    <button type="button" class="cs-swatch" data-hex="#EAE3D5">
+                      <span class="cs-swatch-chip" style="background: #EAE3D5;"></span>
+                      <span class="cs-swatch-code">#EAE3D5</span>
+                      <span class="cs-swatch-sub">Cotton Cream (20%)</span>
+                    </button>
+                    <button type="button" class="cs-swatch" data-hex="#8A8277">
+                      <span class="cs-swatch-chip" style="background: #8A8277;"></span>
+                      <span class="cs-swatch-code">#8A8277</span>
+                      <span class="cs-swatch-sub">Natural Linen (15%)</span>
+                    </button>
+                    <button type="button" class="cs-swatch" data-hex="#C87D55">
+                      <span class="cs-swatch-chip" style="background: #C87D55;"></span>
+                      <span class="cs-swatch-code">#C87D55</span>
+                      <span class="cs-swatch-sub">Pantone 876 C (5%)</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Plansza 04: Prepress i druki akcydensowe -->
+              <article class="cs-board">
+                <div class="cs-board-top">
+                  <span class="cs-board-num" data-i18n="cs_b4_num">Plansza 04 / 04</span>
+                  <h3 data-i18n="cs_b4_title">Specyfikacja Prepress i druki akcydensowe</h3>
+                  <p data-i18n="cs_b4_desc">Kompletny zestaw poligraficzny gotowy do produkcji: wizytówki 350 g/m², papier firmowy, koperty z lakową pieczęcią oraz numerowane certyfikaty autentyczności.</p>
+                </div>
+                <div class="cs-board-visual cs-prepress-preview">
+                  <div class="cs-crop-frame">
+                    <img src="images/projekt1.jpg" alt="Podgląd poligraficzny zestawu Atelier Oron" loading="lazy" />
+                  </div>
+                  <div class="cs-prepress-tags">
+                    <span data-i18n="cs_b4_s1">Spady 3 mm + znaczniki cięcia</span>
+                    <span data-i18n="cs_b4_s2">Gmund Cotton 350 g/m² + Pantone 876 C</span>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. DOMKNIĘCIE I NAWIGACJA ZWROTNA -->
+        <section class="cs-bottom-cta">
+          <h2 data-i18n="cs_cta_title">Podoba Ci się ten poziom <span>dopracowania detali?</span></h2>
+          <p data-i18n="cs_cta_desc">Chętnie zaprojektuję spójną identyfikację wizualną, księgę znaku lub materiały do druku dla Twojej marki.</p>
+          <div class="cs-cta-buttons">
+            <a href="galeria.html" class="btn btn-secondary" data-i18n="cs_cta_back">&larr; Wróć do galerii prac</a>
+            <a href="formularz.html" class="btn btn-primary" data-i18n="cs_cta_contact">Zapytaj o współpracę &rarr;</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Stopka serwisu -->
+    <footer class="footer">
+      <p data-i18n="footer_text">&copy; 2025 Rafał Klusek – Wszystkie prawa zastrzeżone. Praca dyplomowa inżynierska.</p>
+    </footer>
+  </div>
+
+  <!-- Biblioteki zewnętrzne (GSAP + ScrollTrigger) i moduły aplikacji JS -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="js/data/translations.js?v=14"></script>
+  <script src="js/data/projects.js?v=14"></script>
+  <script src="js/modules/ui-effects.js?v=14"></script>
+  <script src="js/modules/i18n-nav.js?v=14"></script>
+  <script src="js/modules/home.js?v=14"></script>
+  <script src="js/modules/gallery.js?v=14"></script>
+  <script src="js/modules/case-study.js?v=14"></script>
+  <script src="js/modules/contact.js?v=14"></script>
+  <script src="js/modules/about.js?v=14"></script>
+  <script src="js/main.js?v=14"></script>
+</body>
+</html>

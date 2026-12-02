@@ -71,6 +71,9 @@ function initPageScripts(namespace) {
     initGalleryModals();
     init3DTiltEffect();
     initGalleryEntrance();
+  } else if (namespace === 'case-study') {
+    prepareCaseStudyInitialState();
+    initCaseStudyPage();
   } else if (namespace === 'form') {
     prepareContactInitialState();
     initContactForm();
@@ -96,7 +99,9 @@ document.addEventListener('DOMContentLoaded', () => {
           async leave(data) {
             stopSliderTimers();
             disconnectSkillsObserver();
+            cleanupCaseStudy();
             resetCursorState();
+            document.body.classList.remove('no-scroll');
 
             // 1. Czekamy na pełne zasłonięcie ekranu przez kurtynę (scaleY = 1)
             await pageTransitionIn();
@@ -118,10 +123,16 @@ document.addEventListener('DOMContentLoaded', () => {
             initNavigation();
             initLanguageSwitcher();
 
-            if (nextNamespace === 'omnie') {
+            if (nextNamespace === 'home') {
+              // Przygotowujemy slider i efekt 3D pod zasłoniętą kurtyną (bez ponownej animacji Hero)
+              initSlider(true);
+              init3DTiltEffect();
+            } else if (nextNamespace === 'omnie') {
               prepareSkillsInitialState();
             } else if (nextNamespace === 'galeria') {
               prepareGalleryInitialState();
+            } else if (nextNamespace === 'case-study') {
+              prepareCaseStudyInitialState();
             } else if (nextNamespace === 'form') {
               prepareContactInitialState();
             }
@@ -131,14 +142,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // 5. Po odsłonięciu uruchamiamy animacje i skrypty widoku
             if (nextNamespace === 'home') {
-              initSlider();
-              init3DTiltEffect();
-              runIndexAnimations();
+              resumeSliderTimer();
             } else if (nextNamespace === 'galeria') {
               initGalleryFilters();
               initGalleryModals();
               init3DTiltEffect();
               initGalleryEntrance();
+            } else if (nextNamespace === 'case-study') {
+              initCaseStudyPage();
             } else if (nextNamespace === 'form') {
               initContactForm();
               initContactAnimations();

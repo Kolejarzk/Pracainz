@@ -129,7 +129,7 @@ function updateActiveNavLink(namespace) {
     const href = link.getAttribute('href');
     if (
       (namespace === 'home' && (href === 'index.html' || href === './' || href === '#')) ||
-      (namespace === 'galeria' && href.includes('galeria.html')) ||
+      ((namespace === 'galeria' || namespace === 'case-study') && href.includes('galeria.html')) ||
       (namespace === 'form' && href.includes('formularz.html')) ||
       (namespace === 'omnie' && href.includes('omnie.html'))
     ) {

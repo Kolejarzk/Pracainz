@@ -170,7 +170,18 @@ function renderModalProject(project) {
   const modalDeliverablesList = document.getElementById('modalDeliverablesList');
   const modalTechSpecsList = document.getElementById('modalTechSpecsList');
   const modalPalette = document.getElementById('modalPalette');
+  const modalFullPageWrap = document.getElementById('modalFullPageWrap');
+  const modalFullPageBtn = document.getElementById('modalFullPageBtn');
   const modalNavPos = document.getElementById('modalNavPos');
+
+  if (modalFullPageWrap && modalFullPageBtn) {
+    if (project.caseStudyUrl) {
+      modalFullPageBtn.setAttribute('href', project.caseStudyUrl);
+      modalFullPageWrap.hidden = false;
+    } else {
+      modalFullPageWrap.hidden = true;
+    }
+  }
 
   if (modalImg) {
     modalImg.src = project.image;
@@ -327,11 +338,29 @@ function initGalleryModals() {
   if (galleryGrid) {
     galleryGrid.onclick = (e) => {
       const item = e.target.closest('.gallery-item');
-      if (item) {
-        const id = parseInt(item.getAttribute('data-project-id'), 10);
-        const project = projectsData.find(p => p.id === id);
-        openModal(project);
+      if (!item) return;
+
+      const caseUrl = item.getAttribute('data-case-url');
+      if (caseUrl) {
+        e.preventDefault();
+        if (typeof barba !== 'undefined' && typeof barba.go === 'function') {
+          barba.go(caseUrl);
+        } else {
+          window.location.href = caseUrl;
+        }
+        return;
       }
+
+      const id = parseInt(item.getAttribute('data-project-id'), 10);
+      const project = projectsData.find(p => p.id === id);
+      openModal(project);
+    };
+  }
+
+  const modalFullPageBtn = document.getElementById('modalFullPageBtn');
+  if (modalFullPageBtn) {
+    modalFullPageBtn.onclick = () => {
+      closeModal();
     };
   }
 

@@ -1,0 +1,891 @@
+/**
+ * css/case-study.css
+ * Style dedykowanej, interaktywnej podstrony projektu flagowego (case-study.html):
+ * - sekcja Hero z maskowaną animacją Text Reveal i paralaksą obrazu
+ * - karty statystyk z animowanymi licznikami GSAP
+ * - interaktywny suwak porównania Before / After (siatka CAD vs folia miedziana)
+ * - wizualna oś czasu procesu projektowego ze ścieżką rysowaną przez ScrollTrigger
+ * - pozioma galeria plansz systemu identyfikacji (GSAP Horizontal Scroll)
+ */
+
+/* Ważne: display: block (zamiast flex z main) gwarantuje poprawne działanie pin-spacer w GSAP ScrollTrigger */
+.cs-main {
+  display: block;
+  max-width: 1320px;
+}
+
+.cs-page {
+  display: flex;
+  flex-direction: column;
+  gap: 5.5rem;
+  margin-bottom: 4rem;
+}
+
+/* ==========================================================================
+   1. HERO & TEXT REVEAL
+   ========================================================================== */
+.cs-hero {
+  padding-top: 0.5rem;
+}
+
+.cs-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+.cs-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #cfcfce;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.48rem 1rem;
+  background: #272726;
+  border: 1px solid #3a3a39;
+  border-radius: 24px;
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cs-back-link:hover {
+  color: #ffffff;
+  border-color: #F23535;
+  transform: scale(1.06) translateY(-1px);
+  box-shadow: 0 0 16px rgba(242, 53, 53, 0.45);
+}
+
+.cs-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.cs-hero-heading {
+  max-width: 920px;
+  margin-bottom: 2.2rem;
+}
+
+.cs-title {
+  font-size: clamp(2.1rem, 4.4vw, 3.55rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 1.25rem;
+}
+
+.cs-title span span {
+  color: #F23535;
+}
+
+/* Maska dla efektu Text Reveal (wjazd wierszy z dołu) */
+.cs-reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.cs-reveal-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.cs-lead {
+  font-size: 1.08rem;
+  line-height: 1.72;
+  color: #c7c7c6;
+  max-width: 780px;
+}
+
+.cs-meta-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  padding: 1.35rem 1.5rem;
+  background: #262625;
+  border: 1px solid #383837;
+  border-radius: 16px;
+  margin-bottom: 2.2rem;
+}
+
+.cs-meta-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cs-meta-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.65px;
+  color: #8f8f8e;
+}
+
+.cs-meta-value {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #f4f4f3;
+}
+
+.cs-tool-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cs-tool-chips span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: #1d1d1c;
+  border: 1px solid #3c3c3b;
+  color: #e4e4e3;
+}
+
+.cs-hero-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 580px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #3a3a39;
+  background: #161615;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.52);
+}
+
+.cs-hero-media img {
+  width: 100%;
+  height: 114%;
+  margin-top: -7%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   WSPÓLNE NAGŁÓWKI SEKCJI CASE STUDY
+   ========================================================================== */
+.cs-section {
+  width: 100%;
+}
+
+.cs-section-head {
+  max-width: 720px;
+  margin-bottom: 2.4rem;
+}
+
+.cs-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #F23535;
+  margin-bottom: 0.55rem;
+}
+
+.cs-heading {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.22;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.cs-heading span {
+  color: #F23535;
+}
+
+.cs-subdesc {
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: #bdbdbc;
+}
+
+/* ==========================================================================
+   2. SEKCJA STATYSTYK (ANIMOWANE LICZNIKI GSAP)
+   ========================================================================== */
+.cs-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.35rem;
+}
+
+.cs-stat-card {
+  position: relative;
+  background: linear-gradient(160deg, #292928 0%, #222221 100%);
+  border: 1px solid #3a3a39;
+  border-radius: 16px;
+  padding: 1.85rem 1.5rem;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cs-stat-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 3px;
+  background: #F23535;
+  transition: width 0.35s ease;
+}
+
+.cs-stat-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(242, 53, 53, 0.65);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+}
+
+.cs-stat-card:hover::after {
+  width: 100%;
+}
+
+.cs-stat-number-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.cs-stat-counter {
+  font-size: clamp(2.4rem, 4vw, 3.3rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-stat-suffix {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #F23535;
+}
+
+.cs-stat-label {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #bdbdbc;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   3. PORÓWNANIE BEFORE / AFTER (DRAGGABLE SLIDER)
+   ========================================================================== */
+.ba-stage {
+  --ba-pos: 50%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #3d3d3c;
+  background: #141413;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+  user-select: none;
+}
+
+.ba-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ba-layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ba-before {
+  clip-path: inset(0 calc(100% - var(--ba-pos)) 0 0);
+  z-index: 2;
+}
+
+.ba-badge {
+  position: absolute;
+  top: 18px;
+  z-index: 4;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 6px 13px;
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.ba-badge-before {
+  left: 18px;
+  background: rgba(17, 19, 24, 0.84);
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+}
+
+.ba-badge-after {
+  right: 18px;
+  background: rgba(24, 22, 20, 0.84);
+  color: #E8A980;
+  border: 1px solid rgba(200, 125, 85, 0.42);
+}
+
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ba-pos);
+  width: 2px;
+  background: #F23535;
+  box-shadow: 0 0 14px rgba(242, 53, 53, 0.85);
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #F23535;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6), 0 0 20px rgba(242, 53, 53, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ba-stage:hover .ba-handle {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  z-index: 6;
+  cursor: ew-resize;
+}
+
+/* ==========================================================================
+   4. OŚ CZASU PROCESU PROJEKTOWEGO (SCROLLTRIGGER TIMELINE)
+   ========================================================================== */
+.cs-timeline {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0.5rem 0 0.5rem 3.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+}
+
+.cs-timeline-track {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 22px;
+  width: 3px;
+  background: #333332;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cs-timeline-progress {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #F23535 0%, #ff6b6b 100%);
+  transform-origin: top center;
+  transform: scaleY(0);
+  box-shadow: 0 0 12px rgba(242, 53, 53, 0.7);
+}
+
+.cs-tl-item {
+  position: relative;
+}
+
+.cs-tl-dot {
+  position: absolute;
+  left: -3.8rem;
+  top: 1.25rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #222221;
+  border: 2px solid #424241;
+  color: #9e9e9d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  z-index: 2;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.cs-tl-item.is-active .cs-tl-dot {
+  background: #F23535;
+  border-color: #F23535;
+  color: #ffffff;
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(242, 53, 53, 0.65);
+}
+
+.cs-tl-card {
+  background: #272726;
+  border: 1px solid #393938;
+  border-radius: 16px;
+  padding: 1.45rem 1.65rem;
+  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cs-tl-item.is-active .cs-tl-card {
+  border-color: rgba(242, 53, 53, 0.45);
+  background: #2b2b2a;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+.cs-tl-week {
+  display: inline-block;
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #F23535;
+  margin-bottom: 0.4rem;
+}
+
+.cs-tl-card h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.55rem;
+}
+
+.cs-tl-card p {
+  font-size: 0.93rem;
+  line-height: 1.68;
+  color: #c8c8c7;
+}
+
+/* ==========================================================================
+   5. HORIZONTAL SCROLL SHOWCASE (PLANSZE SYSTEMU)
+   ========================================================================== */
+.cs-hscroll-pin-wrap {
+  position: relative;
+  z-index: 2;
+  background-color: #201f1f;
+  margin: 0;
+  padding: 1.5rem 0 2rem 0;
+}
+
+.cs-hscroll-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.cs-hscroll-hint {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #9e9e9d;
+  background: #272726;
+  border: 1px solid #383837;
+  padding: 0.45rem 0.95rem;
+  border-radius: 20px;
+}
+
+.cs-hscroll-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.cs-hscroll-track {
+  display: flex;
+  gap: 1.6rem;
+  width: max-content;
+  will-change: transform;
+  padding: 0.4rem 0.2rem 1rem 0.2rem;
+}
+
+.cs-board {
+  width: min(490px, 84vw);
+  min-height: 380px;
+  background: #272726;
+  border: 1px solid #3a3a39;
+  border-radius: 18px;
+  padding: 1.7rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.36);
+  flex-shrink: 0;
+}
+
+.cs-board-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #C87D55;
+  margin-bottom: 0.45rem;
+}
+
+.cs-board-top h3 {
+  font-size: 1.24rem;
+  color: #ffffff;
+  margin-bottom: 0.55rem;
+  line-height: 1.3;
+}
+
+.cs-board-top p {
+  font-size: 0.89rem;
+  line-height: 1.62;
+  color: #c4c4c3;
+}
+
+.cs-board-visual {
+  background: #1c1c1b;
+  border: 1px solid #323231;
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+/* Plansza 01: 3 skale sygnetu */
+.cs-lockups-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.cs-lockup-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.cs-lockup-item span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #b4b4b3;
+}
+
+.cs-lockup-lg { width: 82px; height: 82px; }
+.cs-lockup-md { width: 62px; height: 62px; }
+.cs-lockup-sm { width: 42px; height: 42px; }
+
+/* Plansza 02: Wzornik typografii */
+.cs-type-specimen {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cs-type-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #2d2d2c;
+}
+
+.cs-type-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.cs-type-meta {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.55px;
+  color: #8f8f8e;
+}
+
+.cs-serif-sample {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: #EAE3D5;
+  line-height: 1.15;
+}
+
+.cs-sans-sample {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: #C87D55;
+}
+
+/* Plansza 03: Pasek proporcji barw + klikalne próbki HEX */
+.cs-ratio-bar {
+  display: flex;
+  height: 28px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  margin-bottom: 0.95rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.cs-ratio-bar span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #EAE3D5;
+}
+
+.cs-swatches-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.cs-swatch {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #252524;
+  border: 1px solid #393938;
+  border-radius: 10px;
+  padding: 0.45rem 0.65rem;
+  font-family: inherit;
+  color: #ececeb;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.cs-swatch:hover {
+  border-color: #F23535;
+  transform: translateY(-2px);
+}
+
+.cs-swatch-chip {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.cs-swatch-code {
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-swatch-sub {
+  display: none;
+}
+
+/* Plansza 04: Podgląd Prepress ze znacznikami cięcia */
+.cs-prepress-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.cs-crop-frame {
+  position: relative;
+  border: 1px dashed rgba(200, 125, 85, 0.55);
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.cs-crop-frame img {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+
+.cs-prepress-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.cs-prepress-tags span {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: #dcdcdb;
+  background: #252524;
+  border: 1px solid #3a3a39;
+  padding: 4px 9px;
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   6. SEKCJA CTA NA DOLE CASE STUDY + PRZYCISK W MODALU
+   ========================================================================== */
+.cs-bottom-cta {
+  position: relative;
+  z-index: 1;
+  margin-top: 3.5rem;
+  margin-bottom: 1rem;
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #292928 0%, #1f1f1e 100%);
+  border: 1px solid #3b3b3a;
+  text-align: center;
+}
+
+.cs-bottom-cta h2 {
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.cs-bottom-cta h2 span {
+  color: #F23535;
+}
+
+.cs-bottom-cta p {
+  color: #bdbdbc;
+  max-width: 620px;
+  margin: 0 auto 1.8rem auto;
+  line-height: 1.65;
+}
+
+.cs-cta-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Przycisk przejścia do pełnej strony Case Study wewnątrz modala */
+.modal-full-page-wrap {
+  margin-bottom: 1.4rem;
+}
+
+.modal-full-page-wrap[hidden] {
+  display: none !important;
+}
+
+.modal-full-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.85rem 1.4rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #F23535 0%, #d42626 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(242, 53, 53, 0.38);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.modal-full-page-btn:hover {
+  transform: scale(1.02) translateY(-2px);
+  box-shadow: 0 12px 28px rgba(242, 53, 53, 0.6);
+}
+
+/* ==========================================================================
+   RESPONSYWNOŚĆ PODSTRONY CASE STUDY
+   ========================================================================== */
+@media (max-width: 960px) {
+  .cs-meta-strip,
+  .cs-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .cs-hscroll-hint {
+    display: none;
+  }
+
+  .cs-hscroll-viewport {
+    overflow: visible;
+  }
+
+  .cs-hscroll-track {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .cs-board {
+    width: 100%;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-page {
+    gap: 3.8rem;
+  }
+
+  .cs-meta-strip,
+  .cs-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ba-badge {
+    font-size: 0.64rem;
+    padding: 4px 9px;
+    top: 10px;
+  }
+
+  .ba-badge-before { left: 10px; }
+  .ba-badge-after { right: 10px; }
+
+  .cs-timeline {
+    padding-left: 3.1rem;
+  }
+
+  .cs-timeline-track {
+    left: 17px;
+  }
+
+  .cs-tl-dot {
+    left: -3.1rem;
+    width: 38px;
+    height: 38px;
+    font-size: 0.72rem;
+  }
+
+  .cs-swatches-grid {
+    grid-template-columns: 1fr;
+  }
+}

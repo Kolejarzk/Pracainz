@@ -8,6 +8,7 @@
 
 let sliderInterval = null;
 let sliderTween = null;
+let hasPlayedHomeIntro = false;
 
 function stopSliderTimers() {
   if (sliderInterval) {
@@ -20,7 +21,14 @@ function stopSliderTimers() {
   }
 }
 
-function initSlider() {
+function resumeSliderTimer() {
+  const showcase = document.getElementById('sliderShowcase');
+  if (sliderTween && (!showcase || !showcase.matches(':hover'))) {
+    sliderTween.play();
+  }
+}
+
+function initSlider(pauseInitially = false) {
   stopSliderTimers();
 
   const showcase = document.getElementById('sliderShowcase');
@@ -61,8 +69,9 @@ function initSlider() {
           goToSlide((currentIndex + 1) % projectsData.length);
         }
       });
-      if (isHovered) {
+      if (isHovered || pauseInitially) {
         sliderTween.pause();
+        pauseInitially = false;
       }
     } else {
       sliderInterval = setInterval(() => {
@@ -131,7 +140,11 @@ function initSlider() {
    ANIMACJE STRONY GŁÓWNEJ (GSAP)
    ========================================================================== */
 function runIndexAnimations() {
+  if (hasPlayedHomeIntro) return;
+  hasPlayedHomeIntro = true;
+
   if (typeof gsap === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const introText = document.querySelector('.intro-text');
   const introImage = document.querySelector('.intro-image');
@@ -147,7 +160,12 @@ function runIndexAnimations() {
     clearProps: 'all'
   });
 
-  const tl = gsap.timeline({ defaults: { duration: 0.62, ease: "power2.out" } });
+  const tl = gsap.timeline({
+    defaults: { duration: 0.62, ease: "power2.out" },
+    onComplete: () => {
+      gsap.set(targets, { clearProps: 'transform' });
+    }
+  });
 
   tl.fromTo(introText,
     { x: -28, opacity: 0 },
