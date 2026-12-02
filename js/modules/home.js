@@ -32,6 +32,7 @@ function initSlider(pauseInitially = false) {
   stopSliderTimers();
 
   const showcase = document.getElementById('sliderShowcase');
+  const sliderLink = showcase ? showcase.querySelector('.slider-card') : document.querySelector('.slider-card');
   const sliderImg = document.getElementById('introImage');
   const sliderCaption = document.getElementById('sliderCaption');
   const sliderTag = document.getElementById('sliderTag');
@@ -51,6 +52,14 @@ function initSlider(pauseInitially = false) {
     if (sliderTag) sliderTag.textContent = project.tag[currentLang];
     if (sliderCounter) sliderCounter.textContent = `${project.indexLabel} / ${totalStr}`;
     if (sliderYear) sliderYear.innerHTML = `${project.year} &middot; ${project.client[currentLang]}`;
+    if (sliderLink) {
+      sliderLink.setAttribute('href', project.caseStudyUrl || 'galeria.html');
+      sliderLink.dataset.projectId = String(project.id);
+      sliderLink.setAttribute(
+        'title',
+        currentLang === 'en' ? 'Click to view project Case Study' : 'Kliknij, aby zobaczyć Case Study projektu'
+      );
+    }
     dots.forEach((dot, idx) => {
       dot.classList.toggle('active', idx === index);
     });
@@ -120,6 +129,19 @@ function initSlider(pauseInitially = false) {
       }
     };
   });
+
+  if (sliderLink) {
+    sliderLink.onclick = () => {
+      const activeProj = projectsData[currentIndex];
+      if (activeProj && !activeProj.caseStudyUrl) {
+        window._pendingCaseStudyId = activeProj.id;
+        try { sessionStorage.setItem('pending_case_study_id', String(activeProj.id)); } catch (_) {}
+      } else {
+        window._pendingCaseStudyId = null;
+        try { sessionStorage.removeItem('pending_case_study_id'); } catch (_) {}
+      }
+    };
+  }
 
   if (showcase) {
     showcase.onmouseenter = () => {

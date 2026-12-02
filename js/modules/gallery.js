@@ -401,5 +401,26 @@ function initGalleryModals() {
       stepModal(1);
     }
   };
+
+  // Automatyczne otwarcie Case Study wybranego projektu po kliknięciu karty slidera na stronie głównej
+  let pendingId = window._pendingCaseStudyId || null;
+  window._pendingCaseStudyId = null;
+  try {
+    const storedId = sessionStorage.getItem('pending_case_study_id');
+    if (storedId) {
+      sessionStorage.removeItem('pending_case_study_id');
+      if (!pendingId) pendingId = parseInt(storedId, 10);
+    }
+  } catch (_) {}
+  if (!pendingId) {
+    const urlParam = new URLSearchParams(window.location.search).get('project');
+    if (urlParam) pendingId = parseInt(urlParam, 10);
+  }
+  if (pendingId) {
+    const targetProject = projectsData.find(p => p.id === pendingId);
+    if (targetProject) {
+      openModal(targetProject);
+    }
+  }
 }
 
