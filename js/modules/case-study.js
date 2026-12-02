@@ -62,7 +62,7 @@ function initCaseStudyPage() {
 
   if (baStage && baRange) {
     const updateSplit = (val) => {
-      const clamped = Math.max(4, Math.min(96, Number(val)));
+      const clamped = Math.max(0, Math.min(100, Number(val)));
       baStage.style.setProperty('--ba-pos', `${clamped}%`);
     };
 

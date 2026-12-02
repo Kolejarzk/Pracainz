@@ -196,7 +196,7 @@ const translations = {
     cs_tl_5_title: "Prepress DTP, matryce tłoczeń i pakiet produkcyjny",
     cs_tl_5_desc: "Przygotowanie zamkniętych plików PDF/X-1a w profilu FOGRA47 Uncoated ze spadami 3 mm, pasami cięcia oraz osobnymi wektorowymi kliszami pod tłoczenie wklęsłe (blind debossing) i miedziany hot-stamping.",
 
-    cs_hs_kicker: "Kluczowe plansze systemu (Horizontal Scroll)",
+    cs_hs_kicker: "Kluczowe plansze systemu ",
     cs_hs_title: "Architektura systemu <span>identyfikacji</span>",
     cs_hs_hint: "Przewijaj stronę w dół, aby przesuwać plansze poziomo &rarr;",
     cs_b1_num: "Plansza 01 / 04",
@@ -414,7 +414,7 @@ const translations = {
     cs_tl_5_title: "DTP Prepress, Die Plates &amp; Production Handoff",
     cs_tl_5_desc: "Exported press-ready PDF/X-1a files in FOGRA47 Uncoated profile with 3 mm bleeds, trim marks, and separate vector plates for blind debossing and copper foil stamping.",
 
-    cs_hs_kicker: "System Boards (Horizontal Scroll)",
+    cs_hs_kicker: "System Boards ",
     cs_hs_title: "Identity System <span>Architecture</span>",
     cs_hs_hint: "Scroll vertically to glide horizontally across the boards &rarr;",
     cs_b1_num: "Board 01 / 04",

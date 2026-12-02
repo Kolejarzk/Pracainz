@@ -308,6 +308,10 @@
   display: block;
 }
 
+.ba-after {
+  z-index: 1;
+}
+
 .ba-before {
   clip-path: inset(0 calc(100% - var(--ba-pos)) 0 0);
   z-index: 2;
