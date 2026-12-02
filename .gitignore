@@ -1,0 +1,8 @@
+# Pliki systemowe i edytorowe
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Nieużywane pakiety lokalne (biblioteki ładowane są z CDN)
+node_modules/

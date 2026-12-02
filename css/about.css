@@ -1,0 +1,297 @@
+/**
+ * css/about.css
+ * Style dedykowane dla podstrony „O mnie” (omnie.html):
+ * - dwukolumnowa sekcja biogramu i karta pobierania CV
+ * - nowoczesna siatka 6 kart umiejętności i narzędzi ze zmiennymi --tool-accent
+ */
+
+/* ==========================================================================
+   PODSTRONA "O MNIE"
+   ========================================================================== */
+.about-section {
+  width: 100%;
+}
+
+.about-content {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.about-text {
+  flex: 1.3;
+  min-width: 300px;
+}
+
+.about-text h1 {
+  font-size: 2.4rem;
+  margin-bottom: 1.2rem;
+  color: #ffffff;
+}
+
+.about-text h1 span {
+  color: #F23535;
+}
+
+.about-text p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #d0d0d0;
+  margin-bottom: 1.2rem;
+}
+
+.about-aside {
+  flex: 0.85;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.cv-download-card {
+  background-color: #2c2c2b;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #3a3a39;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.cv-download-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+  color: #ffffff;
+}
+
+.cv-download-card p {
+  font-size: 0.95rem;
+  color: #bbb;
+  margin-bottom: 1.4rem;
+}
+
+.cv-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background-color: #F23535;
+  color: #ffffff;
+  padding: 0.85rem 1.6rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(242, 53, 53, 0.3);
+}
+
+.cv-button:hover {
+  background-color: #ff3b3b;
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 0 24px rgba(242, 53, 53, 0.75), 0 0 45px rgba(242, 53, 53, 0.35);
+}
+
+.cv-text {
+  margin-right: 0.6rem;
+}
+
+.cv-icon {
+  font-size: 1.2rem;
+}
+
+/* Sekcja umiejętności i narzędzi (nowoczesne karty kompetencji z akcentami narzędzi) */
+.skills-section {
+  margin-top: 3.5rem;
+  width: 100%;
+}
+
+.skills-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.75rem;
+  color: #ffffff;
+}
+
+.skills-section h2 span {
+  color: #F23535;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-card {
+  --tool-accent: #F23535;
+  --tool-glow: rgba(242, 53, 53, 0.25);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #282827;
+  padding: 1.5rem 1.5rem 1.4rem 1.5rem;
+  border-radius: 14px;
+  border: 1px solid #3a3a39;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.32s cubic-bezier(0.25, 1, 0.5, 1),
+              box-shadow 0.32s ease,
+              border-color 0.32s ease,
+              background-color 0.32s ease;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Miękka poświata narożna w oficjalnym kolorze programu */
+.skill-card::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  left: -50px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--tool-glow) 0%, rgba(0, 0, 0, 0) 72%);
+  opacity: 0.45;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Górna linia akcentu rozwijająca się na hover */
+.skill-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 3px;
+  background: var(--tool-accent);
+  border-radius: 0 0 4px 0;
+  opacity: 0.8;
+  transition: width 0.38s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  background: #2e2e2d;
+  border-color: var(--tool-accent);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45),
+              0 0 26px var(--tool-glow);
+}
+
+.skill-card:hover::before {
+  opacity: 1;
+  transform: scale(1.35);
+}
+
+.skill-card:hover::after {
+  width: 100%;
+  opacity: 1;
+  border-radius: 0;
+}
+
+.skill-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.05rem;
+}
+
+.skill-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--tool-accent);
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.28s ease,
+              border-color 0.28s ease,
+              color 0.28s ease,
+              box-shadow 0.28s ease;
+}
+
+.skill-icon-box svg {
+  width: 23px;
+  height: 23px;
+}
+
+.skill-card:hover .skill-icon-box {
+  transform: scale(1.12) rotate(-5deg);
+  background-color: var(--tool-accent);
+  border-color: var(--tool-accent);
+  color: #141414;
+  box-shadow: 0 6px 18px var(--tool-glow);
+}
+
+.skill-role-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #b8b8b8;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #3c3c3b;
+  padding: 4px 10px;
+  border-radius: 20px;
+  transition: color 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+}
+
+.skill-card:hover .skill-role-badge {
+  color: #ffffff;
+  border-color: var(--tool-accent);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.skill-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
+  letter-spacing: -0.2px;
+}
+
+.skill-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #bdbdbd;
+  margin-bottom: 1.15rem;
+}
+
+.skill-tags {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #dcdcdc;
+  background-color: #1f1e1e;
+  border: 1px solid #383837;
+  padding: 5px 11px;
+  border-radius: 20px;
+  transition: border-color 0.25s ease,
+              color 0.25s ease,
+              background-color 0.25s ease,
+              transform 0.25s ease;
+}
+
+.skill-card:hover .skill-tag {
+  border-color: rgba(255, 255, 255, 0.16);
+  background-color: #222121;
+}
+
+.skill-card .skill-tag:hover {
+  border-color: var(--tool-accent);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+

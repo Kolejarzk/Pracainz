@@ -1,0 +1,532 @@
+/**
+ * css/base.css
+ * Warstwa bazowa i komponenty współdzielone całego serwisu:
+ * - zmienne kolorystyczne i typograficzne (:root)
+ * - reset CSS, układ główny (.wrapper), nawigacja i stopka
+ * - wspólne nagłówki sekcji (.section-header), linki społecznościowe i Toast
+ * - autorski kursor kontekstowy, odblask 3D (.card-glare) oraz kurtyna Barba.js
+ */
+
+:root {
+  --bg-main: #201f1f;
+  --bg-header: #252525;
+  --bg-surface: #272726;
+  --bg-elevated: #2c2c2b;
+  --bg-footer: #1a1a1a;
+  --accent: #F23535;
+  --accent-glow: rgba(242, 53, 53, 0.45);
+  --text-primary: #ffffff;
+  --text-secondary: #cfcfcf;
+  --text-muted: #9e9e9d;
+  --border-subtle: #3a3a39;
+  --font-main: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ==========================================================================
+   RESET & PODSTAWOWE STYLE
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #ffffff;
+  background-color: #201f1f;
+  overflow-x: hidden;
+  font-style: normal;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Główny kontener - zapewnia trzymanie stopki na samym dole */
+.wrapper {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* ==========================================================================
+   NAGŁÓWEK I NAWIGACJA
+   ========================================================================== */
+header {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  background-color: #252525;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  gap: 1rem;
+}
+
+.logo a {
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.logo a span {
+  color: #F23535;
+}
+
+.logo a:hover {
+  color: #F23535;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Lista linków w nawigacji */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #dddada;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.nav-links li a:hover {
+  background-color: rgba(242, 53, 53, 0.14);
+  color: #ffffff;
+  transform: scale(1.09);
+  box-shadow: 0 0 16px rgba(242, 53, 53, 0.4);
+}
+
+.nav-links li a.active {
+  background-color: rgba(242, 53, 53, 0.15);
+  color: #F23535;
+  font-weight: 600;
+}
+
+/* Przełącznik języków PL / EN (kompaktowy przycisk toggle) */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background-color: #1a1a1a;
+  border: 1px solid #3a3a3a;
+  border-radius: 20px;
+  padding: 2px 4px;
+  gap: 2px;
+  cursor: pointer;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  user-select: none;
+}
+
+.lang-switcher:hover {
+  border-color: #F23535;
+  box-shadow: 0 0 18px rgba(242, 53, 53, 0.65), 0 0 34px rgba(242, 53, 53, 0.28);
+  transform: scale(1.12);
+}
+
+.lang-switcher:focus-visible {
+  outline: 2px solid #F23535;
+  outline-offset: 2px;
+}
+
+.lang-btn {
+  display: inline-block;
+  background: transparent;
+  border: none;
+  color: #888;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 14px;
+  transition: all 0.25s ease;
+  font-family: inherit;
+  pointer-events: none; /* Kliknięcie zawsze trafia w przycisk toggle */
+}
+
+.lang-btn.active {
+  background-color: #F23535;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(242, 53, 53, 0.35);
+}
+
+.lang-switcher:hover .lang-btn:not(.active) {
+  color: #ffffff;
+}
+
+/* Hamburger menu (mobile) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 6px;
+  z-index: 1001;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #ffffff;
+  margin: 3px 0;
+  transition: 0.3s ease;
+  border-radius: 2px;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 6px);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -6px);
+}
+
+/* ==========================================================================
+   GŁÓWNA ZAWARTOŚĆ (MAIN)
+   ========================================================================== */
+main {
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-barba="container"] {
+  position: relative;
+  width: 100%;
+}
+
+
+/* ==========================================================================
+   WSPÓLNE NAGŁÓWKI PODSTRON (.section-header)
+   ========================================================================== */
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3rem auto;
+}
+
+.section-header h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+}
+
+.section-header h1 span {
+  color: #F23535;
+}
+
+.section-header p {
+  color: #bbb;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+
+/* Dynamiczny odblask świetlny 3D (Specular Glare) */
+.card-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  transition: opacity 0.3s ease;
+  z-index: 5;
+}
+
+/* ==========================================================================
+   POWIADOMIENIE (TOAST)
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  top: 85px;
+  right: 20px;
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  background: #2a2a2a;
+  color: #ffffff;
+  padding: 1rem 1.4rem;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  border-left: 5px solid #28a745;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  transform: translateX(120%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  pointer-events: auto;
+  max-width: 380px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.toast.error {
+  border-left-color: #F23535;
+}
+
+.toast.show {
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   WSPÓLNE PRZYCISKI MEDIÓW SPOŁECZNOŚCIOWYCH
+   ========================================================================== */
+/* Linki do social media */
+.social-card {
+  background-color: #2c2c2b;
+  padding: 1.8rem;
+  border-radius: 12px;
+  border: 1px solid #3a3a39;
+}
+
+.social-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.social-link {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #4a4a4a;
+  border-radius: 20px;
+  transition: all 0.25s ease;
+  background-color: #201f1f;
+}
+
+.social-link:hover {
+  color: #ffffff;
+  border-color: #F23535;
+  background-color: rgba(242, 53, 53, 0.14);
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 0 18px rgba(242, 53, 53, 0.55), 0 0 32px rgba(242, 53, 53, 0.25);
+}
+
+
+/* ==========================================================================
+   STOPKA (FOOTER)
+   ========================================================================== */
+.footer {
+  background-color: #1a1a1a;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: #888;
+  font-size: 0.9rem;
+  border-top: 1px solid #292929;
+  margin-top: auto;
+}
+
+.footer p span {
+  color: #F23535;
+}
+
+/* ==========================================================================
+   INTERAKTYWNY KURSOR AUTORSKI (CUSTOM CURSOR)
+   ========================================================================== */
+.custom-cursor-dot,
+.custom-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, width, height, opacity;
+  z-index: 9999999;
+}
+
+.custom-cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #F23535;
+  transition: opacity 0.25s ease,
+              width 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+              height 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+              background-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.custom-cursor-dot.cursor-hover {
+  width: 5px;
+  height: 5px;
+  background-color: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+}
+
+.custom-cursor-follower {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid rgba(242, 53, 53, 0.7);
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+              height 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+              border-color 0.25s ease,
+              background-color 0.25s ease,
+              border-radius 0.25s ease,
+              opacity 0.25s ease;
+}
+
+.cursor-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Na przycisku kursor wyraźnie się zmniejsza, nie zasłaniając etykiety przycisku */
+.custom-cursor-follower.cursor-hover {
+  width: 16px;
+  height: 16px;
+  border-color: rgba(255, 255, 255, 0.85);
+  background-color: transparent;
+}
+
+.custom-cursor-follower.cursor-view {
+  width: 76px;
+  height: 76px;
+  border-color: #F23535;
+  background-color: rgba(242, 53, 53, 0.9);
+  box-shadow: 0 8px 25px rgba(242, 53, 53, 0.45);
+}
+
+.custom-cursor-follower.cursor-view .cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.custom-cursor-follower.cursor-text {
+  width: 3px;
+  height: 26px;
+  border-radius: 2px;
+  background-color: #F23535;
+  border-color: transparent;
+}
+
+.custom-cursor-follower.cursor-active {
+  background-color: rgba(242, 53, 53, 0.35);
+}
+
+/* Ukrycie domyślnego kursora systemowego na urządzeniach z myszką */
+@media (hover: hover) and (pointer: fine) {
+  body,
+  a,
+  button,
+  .gallery-item,
+  .slider-card,
+  .filter-btn,
+  .lang-switcher,
+  .hamburger,
+  .social-link,
+  .cv-button,
+  .modal-close,
+  .modal-nav-btn,
+  .modal-swatch,
+  .slider-dot,
+  .topic-pill,
+  .copy-email-btn,
+  .consent-label,
+  .faq-trigger {
+    cursor: none !important;
+  }
+}
+
+/* Wyłączenie autorskiego kursora na ekranach dotykowych oraz przy prefers-reduced-motion */
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .custom-cursor-dot,
+  .custom-cursor-follower {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   BARBA.JS & ANIMACJE PRZEJŚĆ
+   ========================================================================== */
+ul.transition {
+  position: fixed;
+  display: flex;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  z-index: 999999;
+  pointer-events: none;
+}
+
+ul.transition li {
+  flex: 1 1 0;
+  width: calc(20% + 2px);
+  margin-right: -1px;
+  height: 100%;
+  background: #181717;
+  transform: scaleY(0);
+  pointer-events: none;
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+

@@ -1,0 +1,559 @@
+/**
+ * css/contact.css
+ * Style dedykowane dla podstrony Formularza kontaktowego (formularz.html):
+ * - dwukolumnowy układ (panel informacyjny + karta formularza)
+ * - pigułki wyboru rodzaju projektu, walidacja inline, licznik znaków i zgoda RODO
+ * - rozwijana sekcja FAQ oparta na animacji CSS Grid
+ */
+
+/* ==========================================================================
+   FORMULARZ KONTAKTOWY (UKŁAD DWUKOLUMNOWY + PIGUŁKI + WALIDACJA + FAQ)
+   ========================================================================== */
+.contact-section {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.35fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Lewy panel informacji kontaktowych */
+.contact-info-panel {
+  background: #272726;
+  padding: 2rem 1.85rem;
+  border-radius: 14px;
+  border: 1px solid #3a3a39;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-panel-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+  margin-bottom: 0.65rem;
+}
+
+.contact-panel-title span {
+  color: #F23535;
+}
+
+.contact-panel-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #bdbdbd;
+  margin-bottom: 1.6rem;
+}
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding-bottom: 1.6rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.contact-info-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(242, 53, 53, 0.13);
+  border: 1px solid rgba(242, 53, 53, 0.32);
+  color: #F23535;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-info-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.contact-info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.contact-info-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #8f8f8e;
+}
+
+.contact-info-val {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ededed;
+  line-height: 1.4;
+}
+
+.contact-email-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.contact-email-link {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-email-link:hover {
+  color: #F23535;
+}
+
+.copy-email-btn {
+  background: #1e1e1d;
+  color: #d8d8d8;
+  border: 1px solid #3f3f3e;
+  border-radius: 16px;
+  padding: 3px 10px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1),
+              background-color 0.22s ease,
+              border-color 0.22s ease,
+              color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+.copy-email-btn:hover {
+  background: #F23535;
+  border-color: #F23535;
+  color: #ffffff;
+  transform: scale(1.08) translateY(-1px);
+  box-shadow: 0 0 14px rgba(242, 53, 53, 0.6);
+}
+
+.contact-socials-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Prawa karta formularza */
+.contact-card {
+  background-color: #282827;
+  padding: 2.15rem 2.2rem;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+  border: 1px solid #3a3a39;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Interaktywne pigułki wyboru rodzaju projektu */
+.topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+}
+
+.topic-pill {
+  background: #1f1e1e;
+  color: #cccccc;
+  border: 1px solid #3b3b3a;
+  border-radius: 24px;
+  padding: 0.48rem 1.05rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.25, 1, 0.5, 1),
+              background-color 0.22s ease,
+              border-color 0.22s ease,
+              color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+.topic-pill:hover {
+  border-color: #F23535;
+  color: #ffffff;
+  transform: scale(1.06) translateY(-2px);
+  box-shadow: 0 0 14px rgba(242, 53, 53, 0.4);
+}
+
+.topic-pill.active {
+  background: #F23535;
+  border-color: #F23535;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(242, 53, 53, 0.4);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  margin-bottom: 0.42rem;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #ffffff;
+}
+
+.form-group label span.req {
+  color: #F23535;
+}
+
+.char-counter {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #888;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+
+.char-counter.near-limit {
+  color: #F59E0B;
+}
+
+.char-counter.at-limit {
+  color: #F23535;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group textarea {
+  width: 100%;
+  padding: 0.82rem 1rem;
+  font-size: 0.94rem;
+  font-family: inherit;
+  border: 1px solid #3f3f3e;
+  border-radius: 8px;
+  background-color: #1e1d1d;
+  color: #ffffff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="tel"]:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #F23535;
+  background-color: #1a1919;
+  box-shadow: 0 0 0 3px rgba(242, 53, 53, 0.2);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #737372;
+}
+
+/* Stany walidacji inline */
+.form-group.has-error input[type="text"],
+.form-group.has-error input[type="email"],
+.form-group.has-error input[type="tel"],
+.form-group.has-error textarea {
+  border-color: #F23535;
+  box-shadow: 0 0 0 3px rgba(242, 53, 53, 0.16);
+}
+
+.form-group.is-valid input[type="text"],
+.form-group.is-valid input[type="email"],
+.form-group.is-valid textarea {
+  border-color: rgba(34, 197, 94, 0.65);
+}
+
+.field-error {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #ff6b6b;
+  margin-top: 0.35rem;
+  display: none;
+}
+
+.form-group.has-error .field-error {
+  display: block;
+  animation: errorFadeIn 0.22s ease forwards;
+}
+
+@keyframes errorFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Niestandardowy checkbox zgody RODO */
+.form-consent-group {
+  margin-top: 0.15rem;
+}
+
+.consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  cursor: pointer;
+  margin-bottom: 0 !important;
+  font-weight: 400 !important;
+  user-select: none;
+}
+
+.consent-label input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.consent-custom-box {
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  border-radius: 5px;
+  background: #1e1d1d;
+  border: 1.5px solid #4d4d4c;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.consent-custom-box::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  margin-top: -2px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.consent-label:hover .consent-custom-box {
+  border-color: #F23535;
+}
+
+.consent-label input[type="checkbox"]:checked + .consent-custom-box {
+  background-color: #F23535;
+  border-color: #F23535;
+  box-shadow: 0 0 12px rgba(242, 53, 53, 0.45);
+}
+
+.consent-label input[type="checkbox"]:checked + .consent-custom-box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.consent-label input[type="checkbox"]:focus-visible + .consent-custom-box {
+  outline: 2px solid #F23535;
+  outline-offset: 2px;
+}
+
+.form-group.has-error .consent-custom-box {
+  border-color: #F23535;
+  box-shadow: 0 0 0 3px rgba(242, 53, 53, 0.2);
+}
+
+.consent-text {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #b5b5b5;
+}
+
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: #F23535;
+  color: #ffffff;
+  border: none;
+  padding: 0.92rem 2.1rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px;
+  align-self: flex-start;
+  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+              background-color 0.25s ease,
+              box-shadow 0.25s ease;
+  font-family: inherit;
+  box-shadow: 0 4px 15px rgba(242, 53, 53, 0.35);
+}
+
+.btn-submit-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.btn-submit:hover {
+  background-color: #ff3b3b;
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 0 24px rgba(242, 53, 53, 0.75), 0 0 45px rgba(242, 53, 53, 0.35);
+}
+
+.btn-submit:hover .btn-submit-arrow {
+  transform: translateX(4px);
+}
+
+.btn-submit:disabled {
+  opacity: 0.7;
+  transform: none;
+}
+
+/* Sekcja rozwijanego FAQ pod formularzem */
+.faq-section {
+  margin-top: 3.5rem;
+  width: 100%;
+}
+
+.faq-heading {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 1.4rem;
+  text-align: center;
+}
+
+.faq-heading span {
+  color: #F23535;
+}
+
+.faq-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.faq-item {
+  background: #272726;
+  border: 1px solid #3a3a39;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.faq-item:hover {
+  border-color: rgba(242, 53, 53, 0.5);
+}
+
+.faq-item.open {
+  background: #2c2c2b;
+  border-color: rgba(242, 53, 53, 0.75);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 1.15rem 1.3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: #f2f2f2;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.faq-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F23535;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+              background-color 0.25s ease,
+              color 0.25s ease;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+  background: #F23535;
+  border-color: #F23535;
+  color: #ffffff;
+}
+
+.faq-answer-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.faq-item.open .faq-answer-wrap {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer-inner {
+  overflow: hidden;
+}
+
+.faq-answer-inner p {
+  padding: 0 1.3rem 1.2rem 1.3rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #c4c4c3;
+}
+
