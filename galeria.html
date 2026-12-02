@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Galeria prac | Rafał Klusek Portfolio</title>
   <meta name="description" content="Wykaz autorskich projektów graficznych: branding, UI/UX, identyfikacja wizualna i plakaty." />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=10" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
@@ -109,7 +109,7 @@
                   <span class="gallery-featured-pill" data-i18n="gallery_featured_label">Wyróżniony projekt</span>
                 </div>
                 <h3>Identyfikacja wizualna marki rzemieślniczej</h3>
-                <p>Kompleksowy projekt identyfikacji wizualnej: logo, księga znaku, typografia oraz materiały drukowane.</p>
+                <p>Kompleksowy system identyfikacji wizualnej dla pracowni ceramiki i obiektów wnętrzarskich Atelier Oron: geometryczny sygnet na siatce, 32-stronicowa księga znaku, hierarchia typograficzna oraz druki uszlachetniane miedzianą folią.</p>
                 <div class="gallery-footer">
                   <div class="gallery-card-tools">
                     <span>Illustrator</span>
@@ -138,7 +138,7 @@
                   <span class="gallery-badge">UI/UX Design</span>
                 </div>
                 <h3>Interfejs aplikacji mobilnej TaskFlow</h3>
-                <p>Projekt interfejsu aplikacji do zarządzania zadaniami z naciskiem na prostotę i dostępność WCAG.</p>
+                <p>Projekt interfejsu mobilnego i systemu komponentów dla aplikacji do koordynacji zadań zespołowych, oparty na siatce 8pt, tokenach kolorystycznych i standardzie WCAG 2.1 AA.</p>
                 <div class="gallery-footer">
                   <div class="gallery-card-tools">
                     <span>Figma</span>
@@ -277,7 +277,10 @@
             </div>
 
             <div class="modal-body" id="modalBodyContent">
-              <span class="gallery-badge" id="modalTag">Kategoria</span>
+              <div class="modal-badges-row">
+                <span class="gallery-badge" id="modalTag">Kategoria</span>
+                <span class="gallery-featured-pill" id="modalFullCaseBadge" data-i18n="modal_full_case_badge" hidden>Rozbudowane Case Study</span>
+              </div>
               <h2 class="modal-title" id="modalTitle">Tytuł projektu</h2>
 
               <div class="modal-meta">
@@ -295,6 +298,12 @@
                 </div>
               </div>
 
+              <!-- Wprowadzenie i kontekst marki (widoczne w rozbudowanym Case Study) -->
+              <div class="modal-overview-box" id="modalOverviewSection" hidden>
+                <h3 data-i18n="modal_overview_label">Kontekst i założenia projektu</h3>
+                <p id="modalOverview"></p>
+              </div>
+
               <!-- Dwu-kolumnowe Case Study: Wyzwanie + Rozwiązanie -->
               <div class="modal-case-grid">
                 <div class="modal-case-block">
@@ -304,6 +313,25 @@
                 <div class="modal-case-block">
                   <h3 data-i18n="modal_solution_label">Rozwiązanie i zakres</h3>
                   <p id="modalSolution">Opis wdrożonego rozwiązania...</p>
+                </div>
+              </div>
+
+              <!-- Rozszerzona część Case Study: 4 etapy procesu + Deliverables + Specyfikacja -->
+              <div class="modal-extended-case" id="modalExtendedCase" hidden>
+                <div class="modal-process-section">
+                  <h3 class="modal-section-subtitle" data-i18n="modal_process_label">Proces projektowy krok po kroku</h3>
+                  <div class="modal-process-grid" id="modalProcessGrid"></div>
+                </div>
+
+                <div class="modal-specs-grid">
+                  <div class="modal-deliverables-box">
+                    <h3 class="modal-section-subtitle" data-i18n="modal_deliverables_label">Zakres dostarczonych materiałów</h3>
+                    <ul class="modal-deliverables-list" id="modalDeliverablesList"></ul>
+                  </div>
+                  <div class="modal-techspecs-box">
+                    <h3 class="modal-section-subtitle" data-i18n="modal_specs_label">Specyfikacja techniczna i typografia</h3>
+                    <dl class="modal-techspecs-list" id="modalTechSpecsList"></dl>
+                  </div>
                 </div>
               </div>
 
@@ -342,6 +370,6 @@
 
   <!-- Biblioteki i skrypty JS -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>
